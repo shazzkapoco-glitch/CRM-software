@@ -136,7 +136,7 @@ Configure Power Automate webhook in `src/lib/teams-notification.ts`
 
 ## 🤝 Contributing
 
-Developed by **Napollo** with assistance from **Claude AI**.
+Developed by **Napollo** by Shahzaib Ul Hassan
 
 ## 📄 License
 
@@ -144,6 +144,4 @@ Developed by **Napollo** with assistance from **Claude AI**.
 
 ---
 
-**🎉 Built with ❤️ using React, TypeScript, and Supabase**
-
-**🤖 Generated with Claude Code**
+**🎉 Built using React, TypeScript, and Supabase**
