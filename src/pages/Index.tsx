@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useTransition, useDeferredValue } from "react";
+import { useState, useMemo, useEffect, useTransition, useDeferredValue, useRef } from "react";
 import { TaskTable } from "@/components/TaskTable";
 import { ProgressStats } from "@/components/ProgressStats";
 import { FilterBar } from "@/components/FilterBar";
@@ -8,7 +8,7 @@ import { ProjectAssets } from "@/components/ProjectAssets";
 import { ManageCategories } from "@/components/ManageCategories";
 import { ManageAssignees } from "@/components/ManageAssignees";
 import { UserManagement } from "@/components/UserManagement";
-import { FileBarChart, Building, FlaskConical, Trash2, LogOut } from "lucide-react";
+import { FileBarChart, Building, FlaskConical, Trash2, LogOut, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
@@ -76,6 +76,22 @@ const IndexContent = ({ user, profile, hasPermission, handleLogout }: {
   const [page, setPage] = useState<number>(1);
   const pageSize = 10;
   const [isSwitchingClient, startSwitchTransition] = useTransition();
+  const categoryTabsRef = useRef<HTMLDivElement>(null);
+
+  // Scroll category tabs left or right
+  const scrollCategoryTabs = (direction: 'left' | 'right') => {
+    if (categoryTabsRef.current) {
+      const scrollAmount = 300;
+      const newScrollLeft = direction === 'left' 
+        ? categoryTabsRef.current.scrollLeft - scrollAmount
+        : categoryTabsRef.current.scrollLeft + scrollAmount;
+      
+      categoryTabsRef.current.scrollTo({
+        left: newScrollLeft,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   // Defer expensive filter inputs to keep UI responsive
   const dSearch = useDeferredValue(searchQuery);
@@ -533,25 +549,52 @@ const IndexContent = ({ user, profile, hasPermission, handleLogout }: {
             
             <Tabs defaultValue="All" className="w-full" onValueChange={setSelectedCategory}>
           <div className="mb-6">
-            <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
-              <TabsList className="bg-gradient-to-r from-primary/10 to-accent/10 p-1 inline-flex w-full min-h-[44px]">
-                <TabsTrigger
-                  key="All"
-                  value="All"
-                  className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white text-xs sm:text-sm px-3 sm:px-4 py-2 touch-manipulation whitespace-nowrap font-semibold"
-                >
-                  All
-                </TabsTrigger>
-                {categories.map((category) => (
+            <div className="relative flex items-center gap-2">
+              {/* Left Arrow Button */}
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => scrollCategoryTabs('left')}
+                className="flex-shrink-0 h-[44px] w-[44px] bg-background/95 hover:bg-primary/10 border-2 border-primary/20 shadow-md z-10"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+
+              {/* Scrollable Tabs Container */}
+              <div 
+                ref={categoryTabsRef}
+                className="overflow-x-auto scrollbar-hide flex-1"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                <TabsList className="bg-gradient-to-r from-primary/10 to-accent/10 p-1 inline-flex min-h-[44px] w-max">
                   <TabsTrigger
-                    key={category}
-                    value={category}
-                    className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white text-xs sm:text-sm px-3 sm:px-4 py-2 touch-manipulation whitespace-nowrap"
+                    key="All"
+                    value="All"
+                    className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white text-xs sm:text-sm px-3 sm:px-4 py-2 touch-manipulation whitespace-nowrap font-semibold"
                   >
-                    {category}
+                    All
                   </TabsTrigger>
-                ))}
-              </TabsList>
+                  {categories.map((category) => (
+                    <TabsTrigger
+                      key={category}
+                      value={category}
+                      className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white text-xs sm:text-sm px-3 sm:px-4 py-2 touch-manipulation whitespace-nowrap"
+                    >
+                      {category}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </div>
+
+              {/* Right Arrow Button */}
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => scrollCategoryTabs('right')}
+                className="flex-shrink-0 h-[44px] w-[44px] bg-background/95 hover:bg-primary/10 border-2 border-primary/20 shadow-md z-10"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
             </div>
           </div>
 
