@@ -320,10 +320,10 @@ const IndexContent = ({ user, profile, hasPermission, handleLogout }: {
   }, [duplicateTaskWithEdit, selectedClientId]);
 
   return (
-  <div className="min-h-screen bg-background">
+  <div className="min-h-screen bg-background w-full max-w-full overflow-x-hidden">
   {/* Header (removed sticky positioning as requested) */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-        <div className="container mx-auto px-3 xs:px-4 py-3 sm:py-5">
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm w-full">
+        <div className="container mx-auto px-3 xs:px-4 py-3 sm:py-5 max-w-full">
           <div className="flex flex-col gap-3 sm:gap-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3">
@@ -429,8 +429,8 @@ const IndexContent = ({ user, profile, hasPermission, handleLogout }: {
       </header>
 
       {/* Client Selection */}
-      <div className="border-b border-border bg-gradient-to-r from-primary/5 to-accent/5">
-        <div className="container mx-auto px-3 xs:px-4 py-2">
+      <div className="border-b border-border bg-gradient-to-r from-primary/5 to-accent/5 w-full">
+        <div className="container mx-auto px-3 xs:px-4 py-2 max-w-full">
           {/* Mobile: Client Select Dropdown */}
           <div className="sm:hidden">
             <Select value={selectedClientId} onValueChange={handleSwitchClient}>
@@ -520,8 +520,8 @@ const IndexContent = ({ user, profile, hasPermission, handleLogout }: {
       {/* Main Content */}
 
       {/* Main Content */}
-  <main className="container mx-auto px-3 xs:px-4 py-6 sm:py-8">
-          <section className="space-y-6 sm:space-y-8 min-w-0">
+  <main className="container mx-auto px-3 xs:px-4 py-6 sm:py-8 max-w-full w-full">
+          <section className="space-y-6 sm:space-y-8 min-w-0 max-w-full">
             {isSwitchingClient && (
               <div className="h-1 w-full bg-primary/10 rounded overflow-hidden">
                 <div className="h-full w-1/3 bg-primary animate-[progress_1.2s_ease-in-out_infinite]" />
