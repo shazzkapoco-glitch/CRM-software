@@ -1038,7 +1038,7 @@ const IndexContent = ({ user, profile, hasPermission, hasSpecificPermission, han
       {/* Copyright Footer */}
       <footer className="mt-12 pb-4 text-center">
         <p className="text-[10px] text-muted-foreground/60">
-          CRM is created by Shahzaib Ul Hassan, for Napollo Digital Marketing & Software Development Company. All rights reserved.
+          © 2025 Napollo Digital Marketing & Software Development Company — Developed by Shahzaib Ul Hassan. All rights reserved.
         </p>
       </footer>
 
