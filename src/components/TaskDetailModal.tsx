@@ -9,9 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Checkbox } from "@/components/ui/checkbox";
 import { 
   Eye, Edit, Share2, X, Save, Calendar as CalendarIcon, 
-  User, Clock, Tag, FileText, Briefcase, Star, StarOff, Copy, Check
+  User, Clock, Tag, FileText, Briefcase, Star, StarOff, Copy, Check, UserPlus
 } from "lucide-react";
 import { format } from "date-fns";
 import { supabase } from "@/lib/supabase";
@@ -39,15 +40,34 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
   const [clients, setClients] = useState<Client[]>([]);
   const [assignees, setAssignees] = useState<string[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
+  const [selectedAssignees, setSelectedAssignees] = useState<string[]>([]);
   
   // Edit form state
   const [editedTask, setEditedTask] = useState<Partial<Task>>({});
+
+  // Helper functions for multiple assignees
+  const parseAssignees = (assignedTo: string): string[] => {
+    if (!assignedTo) return [];
+    try {
+      const parsed = JSON.parse(assignedTo);
+      return Array.isArray(parsed) ? parsed : [assignedTo];
+    } catch {
+      return [assignedTo];
+    }
+  };
+
+  const formatAssigneesForUpdate = (assignees: string[]): string => {
+    return assignees.length > 0 ? JSON.stringify(assignees) : "";
+  };
 
   useEffect(() => {
     if (task) {
       loadTaskDetails();
       loadDropdownOptions();
       setEditedTask(task);
+      // Parse and set selected assignees
+      const currentAssignees = parseAssignees(task.assignedTo || '');
+      setSelectedAssignees(currentAssignees);
     }
   }, [task]);
 
@@ -76,12 +96,12 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
       .order('name');
     if (clientsData) setClients(clientsData);
 
-    // Load assignees
+    // Load assignees from user_profiles (all users who created accounts)
     const { data: assigneesData } = await supabase
-      .from('assignees')
-      .select('name')
-      .order('name');
-    if (assigneesData) setAssignees(assigneesData.map(a => a.name));
+      .from('user_profiles')
+      .select('full_name')
+      .order('full_name');
+    if (assigneesData) setAssignees(assigneesData.map(a => a.full_name).filter(Boolean));
 
     // Load categories
     const { data: categoriesData } = await supabase
@@ -104,7 +124,7 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
           description: editedTask.description,
           status: editedTask.status,
           category: editedTask.category,
-          assigned_to: editedTask.assignedTo,
+          assigned_to: formatAssigneesForUpdate(selectedAssignees),
           estimated_duration: editedTask.estimatedDuration,
           comments: editedTask.comments,
           due_date: editedTask.dueDate,
@@ -170,10 +190,10 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-[95vw] sm:max-w-3xl lg:max-w-4xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
-          <DialogHeader>
+        <DialogContent className="max-w-[95vw] sm:max-w-3xl lg:max-w-4xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 pr-12">
+          <DialogHeader className="pr-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-3 sm:gap-0">
-              <div className="flex-1 w-full">
+              <div className="flex-1 w-full pr-2">
                 <DialogTitle className="text-xl sm:text-2xl flex items-center gap-2 flex-wrap">
                   {editMode ? (
                     <Input
@@ -341,27 +361,81 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-6">
             <div>
               <Label className="text-xs sm:text-sm font-medium mb-2 flex items-center gap-2">
-                <User className="w-3 h-3 sm:w-4 sm:h-4" />
-                Assigned To
+                <UserPlus className="w-3 h-3 sm:w-4 sm:h-4" />
+                Assigned To (Multiple)
               </Label>
               {editMode ? (
-                <Select
-                  value={editedTask.assignedTo || ''}
-                  onValueChange={(value) => setEditedTask({ ...editedTask, assignedTo: value })}
-                >
-                  <SelectTrigger className="text-sm">
-                    <SelectValue placeholder="Select assignee" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {assignees.map((assignee) => (
-                      <SelectItem key={assignee} value={assignee} className="text-sm">{assignee}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant="outline" className="w-full justify-start text-left text-sm h-auto min-h-[40px]">
+                      <User className="mr-2 h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                      <span className="flex-1 truncate">
+                        {selectedAssignees.length === 0 
+                          ? 'Select assignees...' 
+                          : selectedAssignees.length === 1
+                            ? selectedAssignees[0]
+                            : `${selectedAssignees.length} people assigned`}
+                      </span>
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-[300px] p-3" align="start">
+                    <div className="space-y-2 max-h-[300px] overflow-y-auto">
+                      <div className="flex items-center justify-between pb-2 border-b">
+                        <Label className="text-xs font-semibold">Select Assignees</Label>
+                        {selectedAssignees.length > 0 && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setSelectedAssignees([])}
+                            className="h-6 text-xs"
+                          >
+                            Clear all
+                          </Button>
+                        )}
+                      </div>
+                      {assignees.map((assignee) => (
+                        <div key={assignee} className="flex items-center space-x-2 py-1">
+                          <Checkbox
+                            id={`assignee-${assignee}`}
+                            checked={selectedAssignees.includes(assignee)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setSelectedAssignees([...selectedAssignees, assignee]);
+                              } else {
+                                setSelectedAssignees(selectedAssignees.filter(a => a !== assignee));
+                              }
+                            }}
+                          />
+                          <label
+                            htmlFor={`assignee-${assignee}`}
+                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                          >
+                            {assignee}
+                          </label>
+                        </div>
+                      ))}
+                      {assignees.length === 0 && (
+                        <p className="text-sm text-muted-foreground text-center py-4">
+                          No assignees available. Add people in settings.
+                        </p>
+                      )}
+                    </div>
+                  </PopoverContent>
+                </Popover>
               ) : (
-                <p className="text-xs sm:text-sm bg-muted p-2 rounded break-words">
-                  {editedTask.assignedTo || 'Unassigned'}
-                </p>
+                <div className="text-xs sm:text-sm bg-muted p-2 rounded break-words">
+                  {selectedAssignees.length === 0 ? (
+                    <span className="text-muted-foreground">Unassigned</span>
+                  ) : (
+                    <div className="flex flex-wrap gap-1">
+                      {selectedAssignees.map((assignee, index) => (
+                        <Badge key={index} variant="secondary" className="text-xs">
+                          {assignee}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
 
