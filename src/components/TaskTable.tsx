@@ -416,7 +416,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      {isAdmin ? (
+                      {(isAdmin || canChangeStatus) ? (
                         <>
                           <SelectItem value="Not Started">
                             <StatusBadge status="Not Started" />
@@ -432,7 +432,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                           </SelectItem>
                         </>
                       ) : (
-                        // For viewers: only allow marking as completed
+                        // For viewers without full permissions: only allow marking as completed
                         <SelectItem value="Completed" disabled={isMissed(task) && !canMarkMissedComplete}>
                           <StatusBadge status="Completed" />
                         </SelectItem>
@@ -773,7 +773,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      {isAdmin ? (
+                      {(isAdmin || canChangeStatus) ? (
                         <>
                           <SelectItem value="Not Started">
                             <StatusBadge status="Not Started" />

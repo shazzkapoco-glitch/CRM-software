@@ -392,7 +392,7 @@ const IndexContent = ({ user, profile, hasPermission, hasSpecificPermission, han
   const canDeleteClient = hasSpecificPermission('delete_client') || hasPermission('full_admin');
   const canManageUsers = hasSpecificPermission('manage_users') || hasPermission('full_admin');
   const canManageCategories = hasSpecificPermission('manage_categories') || hasPermission('limited_admin');
-  const canChangeStatus = hasSpecificPermission('change_status') || hasPermission('viewer');
+  const canChangeStatus = hasSpecificPermission('change_status') || hasPermission('viewer') || hasPermission('task_creator');
   // Change assignees - controlled by toggle, full admin always has access
   const canChangeAssignedTo = hasSpecificPermission('change_assigned_to') || hasPermission('full_admin');
   // Edit title - controlled by toggle, full admin always has access
