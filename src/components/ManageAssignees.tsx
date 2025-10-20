@@ -109,8 +109,8 @@ export const ManageAssignees = ({ isAdmin = false }: ManageAssigneesProps) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
-          <Users className="w-4 h-4" />
+        <Button variant="outline" size="sm" className="gap-1.5 h-7 text-xs px-2 shadow-sm hover:shadow-md transition-all duration-300">
+          <Users className="w-3 h-3" />
           Manage People
         </Button>
       </DialogTrigger>

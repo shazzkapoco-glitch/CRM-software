@@ -20,10 +20,12 @@ A comprehensive task management CRM built with React, TypeScript, and Supabase, 
 - ✅ Add comments and notes
 
 ### 👥 User Management
-- ✅ Role-based access control (Admin, Full Admin, Editor, Viewer)
+- ✅ Role-based access control (Viewer, Task Creator, Limited Admin, Full Admin)
+- ✅ **NEW: Granular Permissions System** - Configure 15+ specific permissions for each role
 - ✅ User approval workflow
 - ✅ Profile management
 - ✅ Team member directory
+- ✅ Real-time permission updates
 
 ### 🏢 Client Management
 - ✅ Add and manage multiple clients

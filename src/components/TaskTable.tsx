@@ -22,12 +22,14 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatPakistanTimeShort } from "@/lib/timezone";
+import { TaskDetailModal } from "./TaskDetailModal";
 
 interface TaskTableProps {
   tasks: Task[];
   onStatusChange?: (id: number, status: Task["status"]) => void;
   onAssignedToChange?: (id: number, assignedTo: string) => void;
   onUpdateTitleAndDue?: (id: number, updates: { task?: string; dueDate?: string | null }) => void;
+  onUpdateDescription?: (id: number, description: string) => void;
   onDeleteTask?: (id: number) => void;
   onToggleStar?: (id: number) => void;
   onDuplicateTask?: (id: number) => void;
@@ -35,6 +37,10 @@ interface TaskTableProps {
   isAdmin?: boolean;
   // allows basic status changes (viewer can mark as complete)
   canChangeStatus?: boolean;
+  // allows editing descriptions (admin, limited_admin, task_creator)
+  canEditDescription?: boolean;
+  // allows changing assignees (admin, limited_admin)
+  canChangeAssignee?: boolean;
   // if a task is missed (overdue & not completed), only full admins can mark it as Completed
   canMarkMissedComplete?: boolean;
   // client selection info for showing client names in All Clients view
@@ -42,7 +48,7 @@ interface TaskTableProps {
   clients?: Array<{ id: string | number; name: string; }>;
 }
 
-export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateTitleAndDue, onDeleteTask, onToggleStar, onDuplicateTask, isAdmin = false, canChangeStatus = false, canMarkMissedComplete = false, selectedClientId, clients = [] }: TaskTableProps) => {
+export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateTitleAndDue, onUpdateDescription, onDeleteTask, onToggleStar, onDuplicateTask, isAdmin = false, canChangeStatus = false, canEditDescription = false, canChangeAssignee = false, canMarkMissedComplete = false, selectedClientId, clients = [] }: TaskTableProps) => {
   const [deleteTaskId, setDeleteTaskId] = useState<number | null>(null);
   const [assignees, setAssignees] = useState<string[]>([]);
   const { profile } = useAuth();
@@ -50,12 +56,18 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
   const [titleDraft, setTitleDraft] = useState<string>("");
   const [editingDueId, setEditingDueId] = useState<number | null>(null);
   const [dueDraft, setDueDraft] = useState<string>("");
+  const [editingDescId, setEditingDescId] = useState<number | null>(null);
+  const [descDraft, setDescDraft] = useState<string>("");
   // Duplicate-and-Edit modal state
   const [dupModalFor, setDupModalFor] = useState<Task | null>(null);
   const [dupTitle, setDupTitle] = useState<string>("");
   const [dupDescription, setDupDescription] = useState<string>("");
+  const [dupCreated, setDupCreated] = useState<string>("");
   const [dupDue, setDupDue] = useState<string>("");
   const [dupSubmitting, setDupSubmitting] = useState(false);
+  // Task detail modal state
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+  const [detailModalOpen, setDetailModalOpen] = useState(false);
 
   // Determine if we should show duplicate button:
   // - Admins always can if onDuplicateTask provided by parent
@@ -176,10 +188,27 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
     setEditingDueId(null);
   };
 
+  const beginEditDesc = (t: Task) => {
+    setEditingDescId(t.id);
+    setDescDraft(t.description || "");
+  };
+  const cancelEditDesc = () => {
+    setEditingDescId(null);
+    setDescDraft("");
+  };
+  const saveEditDesc = (id: number) => {
+    if (!onUpdateDescription) return;
+    onUpdateDescription(id, descDraft.trim());
+    setEditingDescId(null);
+  };
+
   const openDuplicateModal = (t: Task) => {
     setDupModalFor(t);
     setDupTitle(t.task);
     setDupDescription(t.description || "");
+    // Set created date to today's date
+    const todayDate = new Date().toISOString().split('T')[0];
+    setDupCreated(todayDate);
     setDupDue(t.dueDate || "");
   };
 
@@ -194,6 +223,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
         await anyWindow.__duplicateTaskWithEdit(dupModalFor.id, {
           task: dupTitle.trim(),
           description: dupDescription,
+          createdDate: dupCreated,
           dueDate: dupDue || null,
         });
       } else if (onDuplicateTask) {
@@ -206,30 +236,49 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
   };
 
   return (
-    <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-card to-secondary/30 shadow-xl shadow-primary/10 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 overflow-hidden">
+    <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-card to-secondary/30 shadow-xl shadow-primary/10 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 overflow-hidden w-full">
       {/* Desktop / medium+ table view */}
   {/* Reduce default paddings for a denser table on desktop */}
-  <Table className="hidden md:table [&_td]:py-2 [&_td]:px-3 [&_th]:py-2">
+  <div className="w-full overflow-x-auto">
+  <Table className="hidden md:table [&_td]:py-2 [&_td]:px-1.5 [&_th]:py-2 [&_th]:px-1.5 w-full min-w-[900px]">
+        <colgroup>
+          <col className="w-10" />
+          <col className="w-10" />
+          <col className={selectedClientId === "all" ? "w-[16%]" : "w-[18%]"} />
+          <col className={selectedClientId === "all" ? "w-[20%] hidden lg:table-column" : "w-[22%] hidden lg:table-column"} />
+          <col className="w-[100px]" />
+          <col className="w-[130px]" />
+          <col className="w-[135px]" />
+          <col className="w-[75px]" />
+          {(isAdmin || showDuplicate) && <col className="w-[85px]" />}
+        </colgroup>
         <TableHeader>
           <TableRow className="bg-gradient-to-r from-primary/10 to-accent/10 hover:from-primary/15 hover:to-accent/15 border-b-2 border-primary/20">
-            <TableHead className="w-[60px] font-semibold text-center">
-              <Star className="w-4 h-4 mx-auto" />
+            <TableHead className="font-semibold text-center text-xs">
+              <Star className="w-3.5 h-3.5 mx-auto" />
             </TableHead>
-            <TableHead className="w-[70px] font-semibold">No</TableHead>
-            <TableHead className="font-semibold">Task</TableHead>
-            <TableHead className="font-semibold hidden lg:table-cell">Description</TableHead>
-            <TableHead className="w-[140px] font-semibold">Status</TableHead>
-            <TableHead className="w-[180px] font-semibold">Assigned To</TableHead>
-            <TableHead className="w-[120px] font-semibold text-center">Dates</TableHead>
-            <TableHead className="w-[100px] font-semibold text-center">Duration</TableHead>
-            {(isAdmin || showDuplicate) && <TableHead className="w-[120px] font-semibold text-center">Actions</TableHead>}
+            <TableHead className="font-semibold text-xs">No</TableHead>
+            <TableHead className="font-semibold text-xs">Task</TableHead>
+            <TableHead className="font-semibold hidden lg:table-cell text-xs">Description</TableHead>
+            <TableHead className="font-semibold text-xs">Status</TableHead>
+            <TableHead className="font-semibold text-xs">Assigned</TableHead>
+            <TableHead className="font-semibold text-center text-xs">Dates</TableHead>
+            <TableHead className="font-semibold text-center text-xs">Days</TableHead>
+            {(isAdmin || showDuplicate) && <TableHead className="font-semibold text-center text-xs">Actions</TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
           {tasks.map((task, index) => (
             <TableRow
               key={task.id}
-              className={`group transition-all duration-200 animate-fade-in ${
+              onClick={(e) => {
+                // Don't open modal if clicking on buttons/inputs
+                const target = e.target as HTMLElement;
+                if (target.closest('button') || target.closest('select') || target.closest('input')) return;
+                setSelectedTask(task);
+                setDetailModalOpen(true);
+              }}
+              className={`group transition-all duration-200 animate-fade-in cursor-pointer ${
                 isMissed(task)
                   ? 'bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/40 border-l-4 border-l-red-500'
                   : task.starred
@@ -243,26 +292,26 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                   onClick={() => onToggleStar?.(task.id)}
                   className={`transition-all duration-300 hover:scale-125 ${task.starred ? 'text-yellow-500' : 'text-muted-foreground hover:text-yellow-500'}`}
                 >
-                  <Star className={`w-5 h-5 ${task.starred ? 'fill-yellow-500' : ''}`} />
+                  <Star className={`w-4 h-4 ${task.starred ? 'fill-yellow-500' : ''}`} />
                 </button>
               </TableCell>
               <TableCell className="font-mono text-xs">
-                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 text-primary font-bold text-[11px] group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/30 transition-all duration-300 border border-primary/30" title={`Row ${index + 1}`}>
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 text-primary font-bold text-[10px] group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/30 transition-all duration-300 border border-primary/30" title={`Row ${index + 1}`}>
                   {index + 1}
                 </span>
               </TableCell>
               
               <TableCell className={task.starred ? 'font-bold' : 'font-medium'}>
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className={`transition-colors ${task.starred ? 'text-foreground font-bold' : 'text-foreground group-hover:text-primary'} flex items-center gap-2 min-w-0` }>
+                <div className="flex flex-col gap-0.5 overflow-hidden">
+                  <div className="flex items-start justify-between gap-1">
+                    <span className={`transition-colors ${task.starred ? 'text-foreground font-bold' : 'text-foreground group-hover:text-primary'} flex items-center gap-1.5 min-w-0 flex-1 text-xs` }>
                       {isMissed(task) && (
-                        <span title="Missed (overdue)" className="inline-block w-2.5 h-2.5 rounded-full bg-destructive shadow-[0_0_0_3px_rgba(239,68,68,0.2)]" />
+                        <span title="Missed (overdue)" className="inline-block w-2 h-2 rounded-full bg-destructive shadow-[0_0_0_2px_rgba(239,68,68,0.2)] flex-shrink-0" />
                       )}
-                      {task.starred && <span className="mr-1.5">🚨</span>}
+                      {task.starred && <span className="mr-1 flex-shrink-0 text-sm">🚨</span>}
                       {editingTitleId === task.id ? (
                         <input
-                          className="w-full max-w-[520px] px-2 py-1 border rounded-md text-sm"
+                          className="w-full px-2 py-1 border rounded-md text-xs"
                           value={titleDraft}
                           onChange={(e) => setTitleDraft(e.target.value)}
                           onKeyDown={(e) => {
@@ -273,10 +322,10 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                           autoFocus
                         />
                       ) : (
-                        <div className="truncate">
-                          <span>{task.task}</span>
+                        <div className="truncate min-w-0 flex-1">
+                          <span className="break-words text-xs">{task.task}</span>
                           {getClientName(task) && (
-                            <div className="text-xs text-muted-foreground mt-0.5">
+                            <div className="text-[10px] text-muted-foreground mt-0.5 truncate">
                               ({getClientName(task)})
                             </div>
                           )}
@@ -285,17 +334,17 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                     </span>
                     {onUpdateTitleAndDue && (
                       editingTitleId === task.id ? (
-                        <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="icon" className="h-7 w-7 text-green-600 hover:text-green-700" onClick={() => saveEditTitle(task.id)}>
-                            <Check className="w-4 h-4" />
+                        <div className="flex items-center gap-0.5 flex-shrink-0">
+                          <Button variant="ghost" size="icon" className="h-6 w-6 text-green-600 hover:text-green-700" onClick={() => saveEditTitle(task.id)}>
+                            <Check className="w-3.5 h-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={cancelEditTitle}>
-                            <X className="w-4 h-4" />
+                          <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:text-destructive" onClick={cancelEditTitle}>
+                            <X className="w-3.5 h-3.5" />
                           </Button>
                         </div>
                       ) : (
-                        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => beginEditTitle(task)}>
-                          <Pencil className="w-4 h-4" />
+                        <Button variant="ghost" size="icon" className="h-6 w-6 flex-shrink-0" onClick={() => beginEditTitle(task)}>
+                          <Pencil className="w-3.5 h-3.5" />
                         </Button>
                       )
                     )}
@@ -312,14 +361,45 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                 </div>
               </TableCell>
               
-              <TableCell className="hidden md:table-cell text-sm text-muted-foreground max-w-md">
-                <div className="flex flex-col gap-1">
-                  <span className="line-clamp-2">{task.description}</span>
-                  {task.comments && (
-                    <div className="text-xs mt-1">
-                      <span className="font-semibold">Comment: </span>
-                      <span>{task.comments}</span>
-                    </div>
+              <TableCell className="hidden lg:table-cell text-xs text-muted-foreground overflow-hidden">
+                <div className="flex items-start gap-1">
+                  <div className="flex flex-col gap-0.5 flex-1 min-w-0">
+                    {editingDescId === task.id ? (
+                      <Textarea
+                        value={descDraft}
+                        onChange={(e) => setDescDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Escape') cancelEditDesc();
+                        }}
+                        onBlur={() => saveEditDesc(task.id)}
+                        className="text-xs min-h-[60px]"
+                        autoFocus
+                      />
+                    ) : (
+                      <span className="line-clamp-2 break-words">{task.description}</span>
+                    )}
+                    {task.comments && (
+                      <div className="text-[10px] mt-0.5">
+                        <span className="font-semibold">Comment: </span>
+                        <span className="line-clamp-1">{task.comments}</span>
+                      </div>
+                    )}
+                  </div>
+                  {onUpdateDescription && canEditDescription && (
+                    editingDescId === task.id ? (
+                      <div className="flex items-center gap-0.5 flex-shrink-0">
+                        <Button variant="ghost" size="icon" className="h-6 w-6 text-green-600 hover:text-green-700" onClick={() => saveEditDesc(task.id)}>
+                          <Check className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:text-destructive" onClick={cancelEditDesc}>
+                          <X className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button variant="ghost" size="icon" className="h-6 w-6 flex-shrink-0" onClick={() => beginEditDesc(task)}>
+                        <Pencil className="w-3.5 h-3.5" />
+                      </Button>
+                    )
                   )}
                 </div>
               </TableCell>
@@ -365,7 +445,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
               </TableCell>
               
               <TableCell>
-                {isAdmin && onAssignedToChange ? (
+                {(isAdmin || canChangeAssignee) && onAssignedToChange ? (
                   <Select
                     value={task.assignedTo || "unassigned"}
                     onValueChange={(value) => {
@@ -439,9 +519,16 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                                     </Avatar>
                                   )}
                                 </div>
-                                <span className="text-sm font-medium">
-                                  {assignees.length} assignees
-                                </span>
+                                <div className="flex flex-col">
+                                  <span className="text-[11px] font-medium leading-tight">
+                                    {assignees.slice(0, 2).join(', ')}
+                                  </span>
+                                  {assignees.length > 2 && (
+                                    <span className="text-[10px] text-muted-foreground leading-tight" title={assignees.join(', ')}>
+                                      +{assignees.length - 2} more
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             );
                           }
@@ -512,14 +599,14 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                       <div className="flex items-center gap-2 rounded-lg px-2 py-1">
                         <div className="flex -space-x-2">
                           {assignees.slice(0, 3).map((assignee, index) => (
-                            <Avatar key={index} className="w-6 h-6 border-2 border-background">
+                            <Avatar key={index} className="w-6 h-6 border-2 border-background" title={assignee}>
                               <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
                                 {getInitials(assignee)}
                               </AvatarFallback>
                             </Avatar>
                           ))}
                           {assignees.length > 3 && (
-                            <Avatar className="w-6 h-6 border-2 border-background">
+                            <Avatar className="w-6 h-6 border-2 border-background" title={assignees.slice(3).join(', ')}>
                               <AvatarFallback className="bg-muted text-muted-foreground text-xs">
                                 +{assignees.length - 3}
                               </AvatarFallback>
@@ -527,13 +614,14 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                           )}
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-sm font-medium">
-                            {assignees.length} assignees
-                          </span>
-                          <span className="text-xs text-muted-foreground" title={assignees.join(', ')}>
+                          <span className="text-[11px] font-medium leading-tight" title={assignees.join(', ')}>
                             {assignees.slice(0, 2).join(', ')}
-                            {assignees.length > 2 && '...'}
                           </span>
+                          {assignees.length > 2 && (
+                            <span className="text-[10px] text-muted-foreground leading-tight">
+                              +{assignees.length - 2} more
+                            </span>
+                          )}
                         </div>
                       </div>
                     );
@@ -542,79 +630,88 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
               </TableCell>
 
               <TableCell className="text-center">
-                {/* Compact pill-style date chips to keep row height small */}
-                <div className="flex flex-wrap items-center justify-center gap-1">
+                {/* Improved date display with clear labels for Created, Due, and Completed */}
+                <div className="flex flex-col gap-0.5 items-center text-[10px]">
                   {task.createdDate && (
-                    <span
-                      className="px-2 py-0.5 rounded-full bg-muted/60 text-[10px] text-foreground/80"
-                      title={task.createdAt ? `Created ${formatPakistanTimeShort(task.createdAt)} PKT` : "Created"}
-                    >
-                      C: {new Date(task.createdDate).toLocaleDateString()}
-                    </span>
+                    <div className="flex items-center gap-0.5 w-full justify-center">
+                      <span className="text-muted-foreground font-medium text-[9px]">C:</span>
+                      <span
+                        className="px-1 py-0.5 rounded bg-muted/60 text-foreground/80 font-mono text-[10px]"
+                        title={task.createdAt ? `Created ${formatPakistanTimeShort(task.createdAt)} PKT` : "Created"}
+                      >
+                        {new Date(task.createdDate).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' })}
+                      </span>
+                    </div>
                   )}
 
                   {editingDueId === task.id && onUpdateTitleAndDue ? (
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-0.5">
                       <input
                         type="date"
-                        className="h-7 px-2 py-0.5 border rounded-md text-[11px]"
+                        className="h-6 px-1.5 py-0.5 border rounded-md text-[10px] w-24"
                         value={dueDraft}
                         onChange={(e) => setDueDraft(e.target.value)}
                       />
-                      <Button variant="ghost" size="icon" className="h-6 w-6 text-green-600 hover:text-green-700" onClick={() => saveEditDue(task.id)}>
-                        <Check className="w-3.5 h-3.5" />
+                      <Button variant="ghost" size="icon" className="h-5 w-5 text-green-600 hover:text-green-700" onClick={() => saveEditDue(task.id)}>
+                        <Check className="w-3 h-3" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:text-destructive" onClick={cancelEditDue}>
-                        <X className="w-3.5 h-3.5" />
+                      <Button variant="ghost" size="icon" className="h-5 w-5 text-destructive hover:text-destructive" onClick={cancelEditDue}>
+                        <X className="w-3 h-3" />
                       </Button>
                     </div>
                   ) : (
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] ${
-                        isMissed(task)
-                          ? 'bg-destructive/10 text-destructive'
-                          : 'bg-primary/10 text-primary'
-                      }`}
-                    >
-                      D: {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : '-'}
-                    </span>
+                    <div className="flex items-center gap-0.5 w-full justify-center">
+                      <span className="text-muted-foreground font-medium text-[9px]">D:</span>
+                      <span
+                        className={`px-1 py-0.5 rounded font-mono text-[10px] ${
+                          isMissed(task)
+                            ? 'bg-destructive/10 text-destructive font-semibold'
+                            : 'bg-primary/10 text-primary'
+                        }`}
+                      >
+                        {task.dueDate ? new Date(task.dueDate).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '-'}
+                      </span>
+                      {onUpdateTitleAndDue && editingDueId !== task.id && (
+                        <Button variant="ghost" size="icon" className="h-4 w-4 p-0" onClick={() => beginEditDue(task)}>
+                          <Pencil className="w-2.5 h-2.5" />
+                        </Button>
+                      )}
+                    </div>
                   )}
 
                   {task.status === 'Completed' && task.completedAt && (
-                    <span
-                      className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px]"
-                      title={`Completed ${formatPakistanTimeShort(task.completedAt)} PKT`}
-                    >
-                      ✓ {new Date(task.completedAt).toLocaleDateString()}
-                    </span>
-                  )}
-                  {onUpdateTitleAndDue && editingDueId !== task.id && (
-                    <Button variant="ghost" size="icon" className="h-6 w-6 ml-1" onClick={() => beginEditDue(task)}>
-                      <Pencil className="w-3.5 h-3.5" />
-                    </Button>
+                    <div className="flex items-center gap-0.5 w-full justify-center">
+                      <span className="text-emerald-700 dark:text-emerald-400 font-medium text-[9px]">✓:</span>
+                      <span
+                        className="px-1 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-mono text-[10px]"
+                        title={`Completed ${formatPakistanTimeShort(task.completedAt)} PKT`}
+                      >
+                        {new Date(task.completedAt).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' })}
+                      </span>
+                    </div>
                   )}
                 </div>
               </TableCell>
 
               <TableCell className="text-center">
-                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-muted/50 text-xs font-medium">
-                  <Clock className="w-4 h-4 text-muted-foreground" />
+                <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-muted/50 text-[10px] font-medium">
+                  <Clock className="w-3 h-3 text-muted-foreground" />
                   <span>{typeof task.estimatedDuration === 'number' ? `${task.estimatedDuration}d` : task.estimatedDuration}</span>
                 </div>
               </TableCell>
 
               {(isAdmin || showDuplicate) && (
                 <TableCell className="text-center">
-                  <div className="flex items-center justify-center gap-1">
+                  <div className="flex items-center justify-center gap-0.5">
                     {showDuplicate && (
                       <Button
                         variant="ghost"
                         size="icon"
                         onClick={() => (isAdmin && onDuplicateTask ? onDuplicateTask(task.id) : openDuplicateModal(task))}
-                        className="h-8 w-8 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                        className="h-6 w-6 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
                         title="Duplicate task"
                       >
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-3.5 h-3.5" />
                       </Button>
                     )}
                     {isAdmin && onDeleteTask && (
@@ -622,10 +719,10 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                         variant="ghost"
                         size="icon"
                         onClick={() => setDeleteTaskId(task.id)}
-                        className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
+                        className="h-6 w-6 text-destructive hover:text-destructive hover:bg-destructive/10"
                         title="Delete task"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     )}
                   </div>
@@ -635,6 +732,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
           ))}
         </TableBody>
       </Table>
+      </div>
 
       {/* Mobile card list */}
       <div className="md:hidden divide-y divide-border/40">
@@ -650,17 +748,70 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
             }`}
             style={{ animationDelay: `${index * 50}ms` }}
           >
-            <div className="flex items-start justify-between gap-4">
+            {/* Status Badge at the top right */}
+            <div className="flex items-start justify-between gap-2 mb-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-gradient-to-br from-primary/20 to-accent/20 text-primary font-bold text-[10px] border border-primary/30" title={`Row ${index + 1}`}>
+                  {index + 1}
+                </span>
+                {isMissed(task) && (
+                  <span title="Missed (overdue)" className="inline-block w-2 h-2 rounded-full bg-destructive shadow-[0_0_0_2px_rgba(239,68,68,0.2)]" />
+                )}
+                {task.starred && <span className="text-sm">🚨</span>}
+              </div>
+              <div className="flex items-center gap-2 flex-shrink-0">
+                {onStatusChange && (isAdmin || canChangeStatus) ? (
+                  <Select
+                    value={task.status}
+                    onValueChange={(value: Task["status"]) => handleStatusChange(task.id, value, task)}
+                  >
+                    <SelectTrigger className="h-7 w-auto border border-border/50 bg-background/60 text-[10px] pl-1.5 pr-1 py-0.5 gap-0.5 [&>span]:line-clamp-none [&_svg]:h-3 [&_svg]:w-3 [&_svg]:flex-shrink-0">
+                      <SelectValue className="flex-1 min-w-0">
+                        <div className="flex items-center whitespace-nowrap text-[10px]">
+                          <StatusBadge status={task.status} />
+                        </div>
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {isAdmin ? (
+                        <>
+                          <SelectItem value="Not Started">
+                            <StatusBadge status="Not Started" />
+                          </SelectItem>
+                          <SelectItem value="In-progress">
+                            <StatusBadge status="In-progress" />
+                          </SelectItem>
+                          <SelectItem value="In Review">
+                            <StatusBadge status="In Review" />
+                          </SelectItem>
+                          <SelectItem value="Completed" disabled={isMissed(task) && !canMarkMissedComplete}>
+                            <StatusBadge status="Completed" />
+                          </SelectItem>
+                        </>
+                      ) : (
+                        <SelectItem value="Completed" disabled={isMissed(task) && !canMarkMissedComplete}>
+                          <StatusBadge status="Completed" />
+                        </SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <div className="flex justify-end">
+                    <StatusBadge status={task.status} />
+                  </div>
+                )}
+                <div className="flex items-center gap-1 text-[10px] bg-muted/40 rounded-md px-1.5 py-0.5 font-medium">
+                  <Clock className="w-3 h-3 text-muted-foreground" />
+                  <span>{typeof task.estimatedDuration === 'number' ? `${task.estimatedDuration}d` : task.estimatedDuration}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Title and Content Section */}
+            <div className="flex items-start justify-between gap-2">
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-gradient-to-br from-primary/20 to-accent/20 text-primary font-bold text-[11px] border border-primary/30" title={`Row ${index + 1}`}>
-                    {index + 1}
-                  </span>
-                  <div className="flex items-center gap-2 flex-1 min-w-0">
-                    {isMissed(task) && (
-                      <span title="Missed (overdue)" className="inline-block w-2.5 h-2.5 rounded-full bg-destructive shadow-[0_0_0_3px_rgba(239,68,68,0.2)]" />
-                    )}
-                    {task.starred && <span className="mr-1">🚨</span>}
+                <div className="flex items-start gap-2 mb-1">
+                  <div className="flex-1 min-w-0">
                     {editingTitleId === task.id ? (
                       <input
                         className="w-full px-2 py-1 border rounded-md text-sm"
@@ -675,7 +826,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                       />
                     ) : (
                       <div>
-                        <h3 className={`text-sm leading-snug line-clamp-2 ${task.starred ? 'font-bold' : 'font-semibold'} truncate`}>{task.task}</h3>
+                        <h3 className={`text-sm leading-snug line-clamp-2 ${task.starred ? 'font-bold' : 'font-semibold'}`}>{task.task}</h3>
                         {getClientName(task) && (
                           <div className="text-xs text-muted-foreground mt-0.5">
                             ({getClientName(task)})
@@ -683,77 +834,65 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                         )}
                       </div>
                     )}
+                  </div>
                     {onUpdateTitleAndDue && (
                       editingTitleId === task.id ? (
-                        <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="icon" className="h-7 w-7 text-green-600 hover:text-green-700" onClick={() => saveEditTitle(task.id)}>
-                            <Check className="w-4 h-4" />
+                        <div className="flex items-center gap-1 flex-shrink-0">
+                          <Button variant="ghost" size="icon" className="h-6 w-6 text-green-600 hover:text-green-700" onClick={() => saveEditTitle(task.id)}>
+                            <Check className="w-3.5 h-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={cancelEditTitle}>
-                            <X className="w-4 h-4" />
+                          <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:text-destructive" onClick={cancelEditTitle}>
+                            <X className="w-3.5 h-3.5" />
                           </Button>
                         </div>
                       ) : (
-                        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => beginEditTitle(task)}>
-                          <Pencil className="w-4 h-4" />
+                        <Button variant="ghost" size="icon" className="h-6 w-6 flex-shrink-0" onClick={() => beginEditTitle(task)}>
+                          <Pencil className="w-3.5 h-3.5" />
                         </Button>
                       )
                     )}
-                  </div>
                 </div>
-                <p className="text-xs text-muted-foreground line-clamp-3 mb-1">
-                  {task.description}
-                </p>
+                <div className="flex items-start gap-2 mb-1">
+                  <div className="flex-1 min-w-0">
+                    {editingDescId === task.id ? (
+                      <Textarea
+                        value={descDraft}
+                        onChange={(e) => setDescDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Escape') cancelEditDesc();
+                        }}
+                        onBlur={() => saveEditDesc(task.id)}
+                        className="text-xs min-h-[60px]"
+                        autoFocus
+                      />
+                    ) : (
+                      <p className="text-xs text-muted-foreground line-clamp-3">
+                        {task.description}
+                      </p>
+                    )}
+                  </div>
+                  {onUpdateDescription && canEditDescription && (
+                    editingDescId === task.id ? (
+                      <div className="flex items-center gap-1 flex-shrink-0">
+                        <Button variant="ghost" size="icon" className="h-6 w-6 text-green-600 hover:text-green-700" onClick={() => saveEditDesc(task.id)}>
+                          <Check className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive hover:text-destructive" onClick={cancelEditDesc}>
+                          <X className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button variant="ghost" size="icon" className="h-6 w-6 flex-shrink-0" onClick={() => beginEditDesc(task)}>
+                        <Pencil className="w-3.5 h-3.5" />
+                      </Button>
+                    )
+                  )}
+                </div>
                 {task.comments && (
                   <p className="text-[11px] text-muted-foreground/80">
                     <span className="font-medium">Comment:</span> {task.comments}
                   </p>
                 )}
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <div>
-                  {onStatusChange && (isAdmin || canChangeStatus) ? (
-                    <Select
-                      value={task.status}
-                      onValueChange={(value: Task["status"]) => handleStatusChange(task.id, value, task)}
-                    >
-                      <SelectTrigger className="h-7 w-[110px] border border-border/50 bg-background/60 text-xs">
-                        <SelectValue>
-                          <StatusBadge status={task.status} />
-                        </SelectValue>
-                      </SelectTrigger>
-                      <SelectContent>
-                        {isAdmin ? (
-                          <>
-                            <SelectItem value="Not Started">
-                              <StatusBadge status="Not Started" />
-                            </SelectItem>
-                            <SelectItem value="In-progress">
-                              <StatusBadge status="In-progress" />
-                            </SelectItem>
-                            <SelectItem value="In Review">
-                              <StatusBadge status="In Review" />
-                            </SelectItem>
-                            <SelectItem value="Completed" disabled={isMissed(task) && !canMarkMissedComplete}>
-                              <StatusBadge status="Completed" />
-                            </SelectItem>
-                          </>
-                        ) : (
-                          // For viewers: only allow marking as completed
-                          <SelectItem value="Completed" disabled={isMissed(task) && !canMarkMissedComplete}>
-                            <StatusBadge status="Completed" />
-                          </SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
-                  ) : (
-                    <StatusBadge status={task.status} />
-                  )}
-                </div>
-                <div className="flex items-center gap-2 text-[11px] bg-muted/40 rounded-md px-2 py-1 font-medium">
-                  <Clock className="w-3 h-3 text-muted-foreground" />
-                  <span>{typeof task.estimatedDuration === 'number' ? `${task.estimatedDuration}d` : task.estimatedDuration}</span>
-                </div>
               </div>
             </div>
 
@@ -827,7 +966,7 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                     <Copy className="w-3.5 h-3.5" />
                   </Button>
                 )}
-                {isAdmin && onAssignedToChange ? (
+                {(isAdmin || canChangeAssignee) && onAssignedToChange ? (
                   <Select
                     value={task.assignedTo || "unassigned"}
                     onValueChange={(value) => {
@@ -885,23 +1024,30 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                               <div className="flex items-center gap-1.5">
                                 <div className="flex -space-x-1">
                                   {assignees.slice(0, 2).map((assignee, index) => (
-                                    <Avatar key={index} className="w-5 h-5 border border-background">
+                                    <Avatar key={index} className="w-5 h-5 border border-background" title={assignee}>
                                       <AvatarFallback className="bg-primary/10 text-primary text-[9px] font-semibold">
                                         {getInitials(assignee)}
                                       </AvatarFallback>
                                     </Avatar>
                                   ))}
                                   {assignees.length > 2 && (
-                                    <Avatar className="w-5 h-5 border border-background">
+                                    <Avatar className="w-5 h-5 border border-background" title={assignees.slice(2).join(', ')}>
                                       <AvatarFallback className="bg-muted text-muted-foreground text-[9px]">
                                         +{assignees.length - 2}
                                       </AvatarFallback>
                                     </Avatar>
                                   )}
                                 </div>
-                                <span className="font-medium text-[10px]">
-                                  {assignees.length}
-                                </span>
+                                <div className="flex flex-col">
+                                  <span className="font-medium text-[10px] leading-tight" title={assignees.join(', ')}>
+                                    {assignees.slice(0, 2).join(', ')}
+                                  </span>
+                                  {assignees.length > 2 && (
+                                    <span className="text-[9px] text-muted-foreground leading-tight">
+                                      +{assignees.length - 2} more
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             );
                           }
@@ -972,21 +1118,30 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
                       <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-accent/5">
                         <div className="flex -space-x-1">
                           {assignees.slice(0, 2).map((assignee, index) => (
-                            <Avatar key={index} className="w-5 h-5 border border-background">
+                            <Avatar key={index} className="w-5 h-5 border border-background" title={assignee}>
                               <AvatarFallback className="bg-primary/10 text-primary text-[9px] font-semibold">
                                 {getInitials(assignee)}
                               </AvatarFallback>
                             </Avatar>
                           ))}
                           {assignees.length > 2 && (
-                            <Avatar className="w-5 h-5 border border-background">
+                            <Avatar className="w-5 h-5 border border-background" title={assignees.slice(2).join(', ')}>
                               <AvatarFallback className="bg-muted text-muted-foreground text-[9px]">
                                 +{assignees.length - 2}
                               </AvatarFallback>
                             </Avatar>
                           )}
                         </div>
-                        <span className="text-xs font-medium">{assignees.length} assigned</span>
+                        <div className="flex flex-col">
+                          <span className="text-[10px] font-medium leading-tight" title={assignees.join(', ')}>
+                            {assignees.slice(0, 2).join(', ')}
+                          </span>
+                          {assignees.length > 2 && (
+                            <span className="text-[9px] text-muted-foreground leading-tight">
+                              +{assignees.length - 2} more
+                            </span>
+                          )}
+                        </div>
                       </div>
                     );
                   }
@@ -1047,11 +1202,17 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
               <label className="text-xs text-muted-foreground">Description</label>
               <Textarea rows={3} value={dupDescription} onChange={(e) => setDupDescription(e.target.value)} />
             </div>
-            <div className="space-y-1">
-              <label className="text-xs text-muted-foreground">Due Date</label>
-              <Input type="date" value={dupDue} onChange={(e) => setDupDue(e.target.value)} />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-xs text-muted-foreground">Created Date</label>
+                <Input type="date" value={dupCreated} onChange={(e) => setDupCreated(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs text-muted-foreground">Due Date</label>
+                <Input type="date" value={dupDue} onChange={(e) => setDupDue(e.target.value)} />
+              </div>
             </div>
-            <p className="text-[11px] text-muted-foreground">Note: As a Task Creator, you can adjust these once during duplication. Admins can edit later as needed.</p>
+            <p className="text-[11px] text-muted-foreground">Note: Created date is automatically set to today. You can adjust both dates during duplication. Admins can edit later as needed.</p>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDupModalFor(null)} disabled={dupSubmitting}>Cancel</Button>
@@ -1059,6 +1220,17 @@ export const TaskTable = ({ tasks, onStatusChange, onAssignedToChange, onUpdateT
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      
+      {/* Task Detail Modal */}
+      <TaskDetailModal 
+        task={selectedTask}
+        open={detailModalOpen}
+        onOpenChange={setDetailModalOpen}
+        onUpdate={() => {
+          setDetailModalOpen(false);
+          // Parent components will refresh on their own
+        }}
+      />
     </div>
   );
 };

@@ -463,6 +463,31 @@ export const useClientTasks = () => {
     }
   };
 
+  const updateTaskDescription = async (id: number, description: string) => {
+    try {
+      const { error } = await supabase
+        .from('tasks')
+        .update({ description })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      setClients(prevClients =>
+        prevClients.map(client => ({
+          ...client,
+          tasks: client.tasks.map(t =>
+            t.id === id ? { ...t, description } : t
+          ),
+        }))
+      );
+
+      toast({ title: 'Updated', description: 'Task description updated' });
+    } catch (error) {
+      console.error('Error updating task description:', error);
+      toast({ title: 'Error', description: 'Failed to update description', variant: 'destructive' });
+    }
+  };
+
   const deleteTask = async (id: number) => {
     try {
       const { error } = await supabase
@@ -777,13 +802,14 @@ export const useClientTasks = () => {
 
   const duplicateTaskWithEdit = async (
     taskId: number,
-    overrides: { task: string; description: string; dueDate?: string | null }
+    overrides: { task: string; description: string; createdDate?: string; dueDate?: string | null }
   ) => {
     try {
       const src = getCurrentTasks().find(t => t.id === taskId);
       if (!src) throw new Error('Task not found');
 
-      const todayDate = new Date().toISOString().split('T')[0];
+      // Use provided created date or default to today
+      const createdDate = overrides.createdDate || new Date().toISOString().split('T')[0];
 
       const payload = {
         client_id: parseInt(selectedClientId),
@@ -795,7 +821,7 @@ export const useClientTasks = () => {
         estimated_duration: (src.estimatedDuration as any)?.toString?.() || '1d',
         comments: src.comments || null,
         starred: false,
-        created_date: todayDate,
+        created_date: createdDate,
         due_date: typeof overrides.dueDate !== 'undefined' ? (overrides.dueDate || null) : (src.dueDate || null),
       };
 
@@ -845,7 +871,8 @@ export const useClientTasks = () => {
     addTask,
     updateTaskStatus,
     updateTaskAssignee,
-  updateTaskTitleAndDue,
+    updateTaskTitleAndDue,
+    updateTaskDescription,
     deleteTask,
     switchClient,
     addClient,
@@ -854,7 +881,7 @@ export const useClientTasks = () => {
     deleteCategory,
     toggleTaskStar,
     duplicateTask,
-  duplicateTaskWithEdit,
+    duplicateTaskWithEdit,
     reloadData,
     // Raw DB entities for diagnostics and mapping
     allClients,

@@ -6,8 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { LogIn, KeyRound } from "lucide-react";
+import { LogIn, KeyRound, CheckCircle2, BarChart3, Users, Zap, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import napolloLogo from "@/assets/napollo-logo.webp";
 
 export const Login = ({ onSwitchToSignUp }: { onSwitchToSignUp: () => void }) => {
   const [email, setEmail] = useState("");
@@ -88,19 +89,116 @@ export const Login = ({ onSwitchToSignUp }: { onSwitchToSignUp: () => void }) =>
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 via-accent/10 to-primary/5 p-4">
-      <Card className="w-full max-w-md shadow-xl">
-        <CardHeader className="space-y-1">
-          <div className="flex items-center gap-2 justify-center mb-2">
-            <LogIn className="w-8 h-8 text-primary" />
+    <div className="min-h-screen flex relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/20 to-primary/10 animate-gradient"></div>
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/30 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-pulse delay-500"></div>
+      </div>
+
+      {/* Left Side - Branding & Features */}
+      <div className="hidden lg:flex lg:flex-1 relative z-10 flex-col justify-center items-center p-12 text-white">
+        <div className="max-w-xl space-y-8">
+          {/* Logo & Brand */}
+          <div className="space-y-4 animate-fade-in">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-2xl">
+                <img src={napolloLogo} alt="Napollo Logo" className="w-16 h-16 object-contain" />
+              </div>
+              <div>
+                <h1 className="text-4xl font-bold text-black">
+                  Napollo CRM
+                </h1>
+                <p className="text-black text-lg">Task Management System</p>
+              </div>
+            </div>
           </div>
-          <CardTitle className="text-2xl text-center">Welcome Back</CardTitle>
-          <CardDescription className="text-center">
-            Login to access the task management system
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+
+          {/* CRM Illustration */}
+          <div className="relative group animate-float">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+            <div className="relative bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-2xl">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-gradient-to-br from-primary/40 to-accent/40 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+                  <BarChart3 className="w-12 h-12 text-white mb-3" />
+                  <h3 className="text-white font-semibold text-lg">Analytics</h3>
+                  <p className="text-white/70 text-sm">Track performance</p>
+                </div>
+                <div className="bg-gradient-to-br from-accent/40 to-primary/40 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+                  <Users className="w-12 h-12 text-white mb-3" />
+                  <h3 className="text-white font-semibold text-lg">Team</h3>
+                  <p className="text-white/70 text-sm">Collaborate better</p>
+                </div>
+                <div className="bg-gradient-to-br from-primary/40 to-accent/40 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+                  <Zap className="w-12 h-12 text-white mb-3" />
+                  <h3 className="text-white font-semibold text-lg">Fast</h3>
+                  <p className="text-white/70 text-sm">Lightning speed</p>
+                </div>
+                <div className="bg-gradient-to-br from-accent/40 to-primary/40 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+                  <Sparkles className="w-12 h-12 text-white mb-3" />
+                  <h3 className="text-white font-semibold text-lg">Modern</h3>
+                  <p className="text-white/70 text-sm">Latest technology</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Features List */}
+          <div className="space-y-3 animate-fade-in-up">
+            <div className="flex items-center gap-3 text-black">
+              <div className="flex-shrink-0 w-6 h-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4 text-black" />
+              </div>
+              <span className="text-sm font-medium">Manage multiple clients effortlessly</span>
+            </div>
+            <div className="flex items-center gap-3 text-black">
+              <div className="flex-shrink-0 w-6 h-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4 text-black" />
+              </div>
+              <span className="text-sm font-medium">Real-time task tracking & updates</span>
+            </div>
+            <div className="flex items-center gap-3 text-black">
+              <div className="flex-shrink-0 w-6 h-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4 text-black" />
+              </div>
+              <span className="text-sm font-medium">Advanced reporting & analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Side - Login Form */}
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-8 relative z-10">
+        <Card className="w-full max-w-md shadow-2xl border-0 bg-white/95 backdrop-blur-xl">
+          <CardHeader className="space-y-1 pb-6">
+            {/* Mobile Logo */}
+            <div className="lg:hidden flex items-center justify-center gap-3 mb-4">
+              <div className="p-2 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl">
+                <img src={napolloLogo} alt="Napollo Logo" className="w-10 h-10 object-contain" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  Napollo CRM
+                </h1>
+              </div>
+            </div>
+            
+            <div className="flex items-center gap-2 justify-center mb-2">
+              <div className="p-3 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl">
+                <LogIn className="w-6 h-6 text-primary" />
+              </div>
+            </div>
+            <CardTitle className="text-3xl text-center font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              Welcome Back
+            </CardTitle>
+            <CardDescription className="text-center text-base">
+              Login to access your task management system
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -201,6 +299,7 @@ export const Login = ({ onSwitchToSignUp }: { onSwitchToSignUp: () => void }) =>
           )}
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 };

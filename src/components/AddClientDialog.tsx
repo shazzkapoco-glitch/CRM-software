@@ -50,8 +50,8 @@ export const AddClientDialog = ({ onAddClient }: AddClientDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default" className="gap-2">
-          <Plus className="w-4 h-4" />
+        <Button variant="default" size="sm" className="gap-1.5 h-7 text-xs px-2">
+          <Plus className="w-3 h-3" />
           Add Client
         </Button>
       </DialogTrigger>

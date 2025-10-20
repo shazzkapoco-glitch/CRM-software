@@ -261,8 +261,8 @@ export const AddTaskDialog = ({ onAddTask, clientName, clients = [], selectedCli
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-2 shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all duration-300 hover:scale-105">
-          <Plus className="w-4 h-4" />
+        <Button size="sm" className="gap-1.5 h-7 text-xs px-2 shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300">
+          <Plus className="w-3 h-3" />
           Add Task
         </Button>
       </DialogTrigger>

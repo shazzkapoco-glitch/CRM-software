@@ -171,33 +171,33 @@ export const ProjectAssets = ({ isAdmin = false, canDelete = true, clientId, cli
 
   return (
     <Card className="border-primary/20 shadow-lg">
-      <CardHeader className="pb-4 sm:pb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+      <CardHeader className="pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <CardTitle className="text-lg sm:text-xl flex items-center gap-2 leading-tight">
-              <LinkIcon className="w-5 h-5 text-primary flex-shrink-0" />
+            <CardTitle className="text-base sm:text-lg flex items-center gap-2 leading-tight">
+              <LinkIcon className="w-4 h-4 text-primary flex-shrink-0" />
               <span className="truncate">All Important Assets for Project</span>
             </CardTitle>
-            <CardDescription className="text-xs sm:text-sm">
+            <CardDescription className="text-[11px] sm:text-xs">
               Quick access to docs & resources
             </CardDescription>
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 px-2 text-xs"
+              className="h-7 px-2 text-xs"
               title="Refresh assets"
               onClick={() => loadAssets(true)}
               disabled={loading}
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </Button>
           </div>
           {isAdmin && (
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button size="sm" className="gap-2 h-8 text-xs sm:text-sm self-start sm:self-auto">
-                  <Plus className="w-4 h-4" />
-                  <span className="hidden xs:inline">Add Asset</span>
+                <Button size="sm" className="gap-1.5 h-7 text-xs self-start sm:self-auto">
+                  <Plus className="w-3.5 h-3.5" />
+                  <span className="hidden xs:inline">Add</span>
                   <span className="xs:hidden">Add</span>
                 </Button>
               </DialogTrigger>
@@ -274,22 +274,22 @@ export const ProjectAssets = ({ isAdmin = false, canDelete = true, clientId, cli
           )}
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-0">
         {assets.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
             {assets.map((asset) => (
               <div
                 key={asset.id}
-                className="group flex items-center justify-between p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-accent/5 transition-all duration-200 min-h-[58px]"
+                className="group flex items-center justify-between p-2 rounded-md border border-border hover:border-primary/50 hover:bg-accent/5 transition-all duration-200"
               >
                 <a
                   href={asset.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 flex-1 min-w-0"
+                  className="flex items-center gap-1.5 flex-1 min-w-0"
                 >
-                  <ExternalLink className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span className="text-sm font-medium truncate group-hover:text-primary transition-colors">
+                  <ExternalLink className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                  <span className="text-xs font-medium truncate group-hover:text-primary transition-colors">
                     {asset.name}
                   </span>
                 </a>
@@ -298,9 +298,9 @@ export const ProjectAssets = ({ isAdmin = false, canDelete = true, clientId, cli
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDeleteAsset(asset.id)}
-                    className="opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity ml-2 h-8 w-8 p-0"
+                    className="opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity ml-1 h-6 w-6 p-0"
                   >
-                    <Trash2 className="w-4 h-4 text-destructive" />
+                    <Trash2 className="w-3.5 h-3.5 text-destructive" />
                   </Button>
                 )}
               </div>

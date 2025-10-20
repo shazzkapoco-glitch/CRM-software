@@ -71,8 +71,8 @@ export const ManageCategories = ({ categories, onAddCategory, onDeleteCategory }
     <>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" size="sm" className="gap-2 h-8 sm:h-9 text-xs sm:text-sm">
-            <FolderKanban className="w-4 h-4" />
+          <Button variant="outline" size="sm" className="gap-1.5 h-7 text-xs px-2">
+            <FolderKanban className="w-3 h-3" />
             <span className="hidden sm:inline">Manage Categories</span>
             <span className="sm:hidden">Categories</span>
           </Button>

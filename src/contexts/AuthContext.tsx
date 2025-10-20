@@ -21,6 +21,8 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   hasPermission: (requiredRole: UserRole) => boolean;
+  hasSpecificPermission: (permissionKey: string) => boolean;
+  reloadPermissions: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -37,6 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [rolePermissions, setRolePermissions] = useState<Map<string, boolean>>(new Map());
 
   useEffect(() => {
     // Get initial session
@@ -60,6 +63,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         loadUserProfile(session.user.id);
       } else {
         setProfile(null);
+        setRolePermissions(new Map());
         setLoading(false);
       }
     });
@@ -83,11 +87,46 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       console.log('Profile loaded successfully:', data);
       setProfile(data);
+      
+      // Load role permissions
+      if (data?.role) {
+        await loadRolePermissions(data.role);
+      }
     } catch (error) {
       console.error('Failed to load user profile:', error);
       setProfile(null);
+      setRolePermissions(new Map());
     } finally {
       setLoading(false);
+    }
+  };
+
+  const loadRolePermissions = async (role: UserRole) => {
+    try {
+      const { data, error } = await supabase
+        .from('role_permissions')
+        .select('permission_key, is_enabled')
+        .eq('role', role);
+
+      if (error) {
+        console.warn('Error loading role permissions:', error);
+        return;
+      }
+
+      const permissionsMap = new Map<string, boolean>();
+      data?.forEach(perm => {
+        permissionsMap.set(perm.permission_key, perm.is_enabled);
+      });
+      
+      setRolePermissions(permissionsMap);
+    } catch (error) {
+      console.error('Failed to load role permissions:', error);
+    }
+  };
+
+  const reloadPermissions = async () => {
+    if (profile?.role) {
+      await loadRolePermissions(profile.role);
     }
   };
 
@@ -106,7 +145,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (error) throw error;
 
     // Profile will be created automatically by trigger
-    return data;
   };
 
   const signIn = async (email: string, password: string) => {
@@ -116,8 +154,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
     if (error) throw error;
-
-    return data;
   };
 
   const signOut = async () => {
@@ -137,6 +173,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return userRoleLevel >= requiredRoleLevel;
   };
 
+  const hasSpecificPermission = (permissionKey: string): boolean => {
+    if (!profile || !profile.is_approved) return false;
+    
+    // Full admins always have all permissions
+    if (profile.role === 'full_admin') return true;
+    
+    // Check specific permission from role_permissions table
+    return rolePermissions.get(permissionKey) || false;
+  };
+
   const value = {
     user,
     profile,
@@ -146,6 +192,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     signIn,
     signOut,
     hasPermission,
+    hasSpecificPermission,
+    reloadPermissions,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
