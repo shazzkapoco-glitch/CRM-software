@@ -17,21 +17,7 @@ import { format } from "date-fns";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import { ShareTaskDialog } from "./ShareTaskDialog";
-
-interface Task {
-  id: number;
-  task: string;
-  description: string;
-  status: "Completed" | "In-progress" | "In Review" | "Not Started";
-  category: string;
-  assigned_to: string | null;
-  estimated_duration: string;
-  comments: string | null;
-  starred: boolean;
-  created_date: string;
-  due_date: string | null;
-  client_id: number;
-}
+import { Task } from "@/data/clients";
 
 interface Client {
   id: number;
@@ -118,10 +104,10 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
           description: editedTask.description,
           status: editedTask.status,
           category: editedTask.category,
-          assigned_to: editedTask.assigned_to,
-          estimated_duration: editedTask.estimated_duration,
+          assigned_to: editedTask.assignedTo,
+          estimated_duration: editedTask.estimatedDuration,
           comments: editedTask.comments,
-          due_date: editedTask.due_date,
+          due_date: editedTask.dueDate,
           client_id: editedTask.client_id,
           starred: editedTask.starred
         })
@@ -329,15 +315,15 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
               <Label className="text-xs sm:text-sm text-muted-foreground mb-2 block">Duration</Label>
               {editMode ? (
                 <Input
-                  value={editedTask.estimated_duration}
-                  onChange={(e) => setEditedTask({ ...editedTask, estimated_duration: e.target.value })}
+                  value={editedTask.estimatedDuration}
+                  onChange={(e) => setEditedTask({ ...editedTask, estimatedDuration: e.target.value })}
                   placeholder="e.g., 2d, 5h"
                   className="text-sm"
                 />
               ) : (
                 <div className="flex items-center gap-1 text-xs sm:text-sm">
                   <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
-                  {task.estimated_duration}
+                  {task.estimatedDuration}
                 </div>
               )}
             </div>
@@ -346,7 +332,7 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
               <Label className="text-xs sm:text-sm text-muted-foreground mb-2 block">Created</Label>
               <div className="flex items-center gap-1 text-xs sm:text-sm">
                 <CalendarIcon className="w-3 h-3 sm:w-4 sm:h-4" />
-                {task.created_date ? format(new Date(task.created_date), 'MMM dd, yyyy') : 'N/A'}
+                {task.createdDate ? format(new Date(task.createdDate), 'MMM dd, yyyy') : 'N/A'}
               </div>
             </div>
           </div>
@@ -360,8 +346,8 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
               </Label>
               {editMode ? (
                 <Select
-                  value={editedTask.assigned_to || ''}
-                  onValueChange={(value) => setEditedTask({ ...editedTask, assigned_to: value })}
+                  value={editedTask.assignedTo || ''}
+                  onValueChange={(value) => setEditedTask({ ...editedTask, assignedTo: value })}
                 >
                   <SelectTrigger className="text-sm">
                     <SelectValue placeholder="Select assignee" />
@@ -374,7 +360,7 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
                 </Select>
               ) : (
                 <p className="text-xs sm:text-sm bg-muted p-2 rounded break-words">
-                  {task.assigned_to || 'Unassigned'}
+                  {editedTask.assignedTo || 'Unassigned'}
                 </p>
               )}
             </div>
@@ -417,23 +403,23 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
                 <PopoverTrigger asChild>
                   <Button variant="outline" className="w-full justify-start text-left text-sm">
                     <CalendarIcon className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
-                    {editedTask.due_date ? format(new Date(editedTask.due_date), 'PPP') : 'Pick a date'}
+                    {editedTask.dueDate ? format(new Date(editedTask.dueDate), 'PPP') : 'Pick a date'}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0">
                   <Calendar
                     mode="single"
-                    selected={editedTask.due_date ? new Date(editedTask.due_date) : undefined}
+                    selected={editedTask.dueDate ? new Date(editedTask.dueDate) : undefined}
                     onSelect={(date) => setEditedTask({ 
                       ...editedTask, 
-                      due_date: date ? format(date, 'yyyy-MM-dd') : null 
+                      dueDate: date ? format(date, 'yyyy-MM-dd') : undefined 
                     })}
                   />
                 </PopoverContent>
               </Popover>
             ) : (
               <p className="text-xs sm:text-sm bg-muted p-2 rounded break-words">
-                {task.due_date ? format(new Date(task.due_date), 'MMMM dd, yyyy') : 'No due date set'}
+                {task.dueDate ? format(new Date(task.dueDate), 'MMMM dd, yyyy') : 'No due date set'}
               </p>
             )}
           </div>
@@ -481,7 +467,7 @@ export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDeta
           <Separator className="my-4" />
           <div className="text-xs text-muted-foreground">
             <p>Task ID: #{task.id}</p>
-            <p>Created: {task.created_date ? format(new Date(task.created_date), 'MMMM dd, yyyy') : 'N/A'}</p>
+            <p>Created: {task.createdDate ? format(new Date(task.createdDate), 'MMMM dd, yyyy') : 'N/A'}</p>
           </div>
         </DialogContent>
       </Dialog>
