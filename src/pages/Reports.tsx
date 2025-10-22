@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ProgressStats } from "@/components/ProgressStats";
-import { ArrowLeft, Download, TrendingUp, Clock, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Download, TrendingUp, Clock, CheckCircle2, BarChart3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TaskCategory } from "@/data/clients";
@@ -209,6 +209,35 @@ const Reports = () => {
 
       {/* Main Content */}
   <main className="container mx-auto px-3 xs:px-4 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        {/* Looker Studio Embedded Report */}
+        {currentClient?.looker_studio_url && (
+          <Card className="shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-primary/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BarChart3 className="w-5 h-5 text-primary" />
+                Looker Studio Analytics Report
+              </CardTitle>
+              <CardDescription>
+                Live analytics and insights for {currentClient.name}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-0 sm:p-6">
+              <div className="w-full aspect-video bg-muted/30 rounded-lg overflow-hidden">
+                <iframe
+                  src={currentClient.looker_studio_url}
+                  className="w-full h-full border-0"
+                  allowFullScreen
+                  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                  title={`Looker Studio Report for ${currentClient.name}`}
+                />
+              </div>
+              <p className="text-xs text-muted-foreground mt-4 px-6 pb-2">
+                This report is embedded from Looker Studio and shows real-time analytics data.
+              </p>
+            </CardContent>
+          </Card>
+        )}
+
         <ProgressStats tasks={tasks} clientName={currentClient?.name} />
 
         {/* Key Metrics */}

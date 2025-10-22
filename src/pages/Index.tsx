@@ -808,6 +808,7 @@ const IndexContent = ({ user, profile, hasPermission, hasSpecificPermission, han
                           onAddClient={handleAddClient}
                           onDeleteClient={deleteClient}
                           currentClientId={selectedClientId}
+                          onRefresh={loadAllData}
                         />
                       </div>
                     )}

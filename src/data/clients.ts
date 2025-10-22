@@ -23,6 +23,7 @@ export interface Client {
   logo?: string;
   tasks: Task[];
   categories?: string[];
+  looker_studio_url?: string | null;
 }
 
 const napolloTasks: Task[] = [
