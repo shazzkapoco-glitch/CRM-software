@@ -1,0 +1,2358 @@
+[
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 1,
+    "data": {
+      "                                                                               SEO Road Map ": "Task ID",
+      "__EMPTY": "Task",
+      "__EMPTY_1": "Description",
+      "__EMPTY_2": "Estimated Duration (Days)",
+      "__EMPTY_3": "Status",
+      "__EMPTY_4": "Comments "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 2,
+    "data": {
+      "                                                                               SEO Road Map ": 1,
+      "__EMPTY": "Identify Key Competitors",
+      "__EMPTY_1": "Identify the main competitors in the client's industry to establish a baseline for strategy.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 3,
+    "data": {
+      "                                                                               SEO Road Map ": 2,
+      "__EMPTY": "Analyze Competitor Keyword Strategies",
+      "__EMPTY_1": "Review competitors' keyword usage and content strategies to inform initial keyword selection.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 4,
+    "data": {
+      "                                                                               SEO Road Map ": 3,
+      "__EMPTY": "Keyword & Topic Mapping",
+      "__EMPTY_1": "Identify and align target keywords with relevant topics to ensure content matches user intent and search demand.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 5,
+    "data": {
+      "                                                                               SEO Road Map ": 4,
+      "__EMPTY": "Entity Optimization",
+      "__EMPTY_1": "Enhance content by incorporating recognized entities (brands, locations, services) to improve relevance and semantic clarity.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 6,
+    "data": {
+      "                                                                               SEO Road Map ": 5,
+      "__EMPTY": "Research & Finalize Keywords",
+      "__EMPTY_1": "Select and finalize the list of target keywords based on analysis.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 7,
+    "data": {
+      "                                                                               SEO Road Map ": 6,
+      "__EMPTY": "On-Page Semantic Setup",
+      "__EMPTY_1": "Structure content with proper headings, schema markup, and internal linking to improve contextual understanding and SEO performance.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 8,
+    "data": {
+      "                                                                               SEO Road Map ": 7,
+      "__EMPTY": "Optimize Title Tags",
+      "__EMPTY_1": "Create optimized title tags for key pages with the selected keywords from the mapping sheet.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 9,
+    "data": {
+      "                                                                               SEO Road Map ": 8,
+      "__EMPTY": "Optimize Meta Descriptions",
+      "__EMPTY_1": "Create optimized meta descriptions for key pages with the selected keywords from the mapping sheet.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 10,
+    "data": {
+      "                                                                               SEO Road Map ": 9,
+      "__EMPTY": "Optimize Image Alt Text",
+      "__EMPTY_1": "Draft optimized alt text for all images on key pages to enhance accessibility and SEO.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 11,
+    "data": {
+      "                                                                               SEO Road Map ": 10,
+      "__EMPTY": "Create Plagiarism-Free Content",
+      "__EMPTY_1": "Develop and optimize plagiarism-free, keyword-rich content for all website pages to ensure SEO-friendliness.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 12,
+    "data": {
+      "                                                                               SEO Road Map ": 11,
+      "__EMPTY": "Implement Canonical Tags",
+      "__EMPTY_1": "Implement canonical tags to avoid duplicate content issues and ensure search engines index the preferred pages.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 13,
+    "data": {
+      "                                                                               SEO Road Map ": 12,
+      "__EMPTY": "Establish Internal Linking",
+      "__EMPTY_1": "Set up internal linking for key pages, ensuring no broken links from the start.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 14,
+    "data": {
+      "                                                                               SEO Road Map ": 13,
+      "__EMPTY": "Generate Sitemap with Yoast",
+      "__EMPTY_1": "Automate sitemap generation using the Yoast SEO plugin for the new site.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 15,
+    "data": {
+      "                                                                               SEO Road Map ": 14,
+      "__EMPTY": "Submit Sitemap to Google Search Console",
+      "__EMPTY_1": "Submit the generated sitemap to Google Search Console for initial indexing.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 16,
+    "data": {
+      "                                                                               SEO Road Map ": 15,
+      "__EMPTY": "Generate Robots.txt with Yoast",
+      "__EMPTY_1": "Automate robots.txt file creation using the Yoast SEO plugin to control crawling.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 17,
+    "data": {
+      "                                                                               SEO Road Map ": 16,
+      "__EMPTY": "Push Metadata to Live Website",
+      "__EMPTY_1": "Implement final metadata, keywords, H1 tags, and alt text on the live website for key pages.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 18,
+    "data": {
+      "                                                                               SEO Road Map ": 17,
+      "__EMPTY": "Conduct Initial Site Audit with Semrush",
+      "__EMPTY_1": "Use Semrush tools to perform an initial crawl on the new site, identify any setup errors or broken links, and fix them proactively.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 19,
+    "data": {
+      "                                                                               SEO Road Map ": 18,
+      "__EMPTY": "Analyze Site Speed",
+      "__EMPTY_1": "Use Google PageSpeed Insights to measure the website's loading speed during setup and optimize core web vitals from the start.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 20,
+    "data": {
+      "                                                                               SEO Road Map ": 19,
+      "__EMPTY": "Implement Structured Data",
+      "__EMPTY_1": "Add structured data (schema.org) to key pages to improve search engine understanding and rich snippet eligibility.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 21,
+    "data": {
+      "                                                                               SEO Road Map ": 20,
+      "__EMPTY": "Set Up Backlink Profile Strategy",
+      "__EMPTY_1": "Plan for building a clean backlink profile from scratch, identifying early backlink opportunities and avoiding toxic links.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 22,
+    "data": {
+      "                                                                               SEO Road Map ": 21,
+      "__EMPTY": "Set Up Google Search Console",
+      "__EMPTY_1": "Create and verify the Google Search Console property for the new domain to monitor indexing, performance, and search analytics.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 23,
+    "data": {
+      "                                                                               SEO Road Map ": 22,
+      "__EMPTY": "Set Up Google Analytics",
+      "__EMPTY_1": "Set up a Google Analytics 4 (GA4) property for the new website to track user behavior, traffic sources, and key metrics.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 24,
+    "data": {
+      "                                                                               SEO Road Map ": 23,
+      "__EMPTY": "Set Up Advanced Tracking with Google Tag Manager (GTM)",
+      "__EMPTY_1": "Configure Google Tag Manager to implement advanced tracking for events, conversions, and analytics, ensuring proper tag deployment across the site.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Completed"
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 25,
+    "data": {
+      "                                                                               SEO Road Map ": 24,
+      "__EMPTY": "Conduct Technical SEO Audit",
+      "__EMPTY_1": "Perform a comprehensive technical SEO audit to check for issues like crawlability, indexability, redirects, and site architecture during setup.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 26,
+    "data": {
+      "                                                                               SEO Road Map ": 25,
+      "__EMPTY": "Verify SSL Certificate",
+      "__EMPTY_1": "Ensure the website uses a valid SSL certificate for HTTPS to secure user data and improve search engine trust.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 27,
+    "data": {
+      "                                                                               SEO Road Map ": 26,
+      "__EMPTY": "Check Mobile Optimization",
+      "__EMPTY_1": "Test the website for mobile-friendliness using Google’s Mobile-Friendly Test tool and optimize for responsive design.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Road Map For SEO ",
+    "rowIndex": 28,
+    "data": {
+      "                                                                               SEO Road Map ": 27,
+      "__EMPTY": "Initiate Off-Page SEO Activities",
+      "__EMPTY_1": "From the 2nd week, begin off-page SEO activities such as backlink acquisition, social media integration, and local SEO improvements.",
+      "__EMPTY_2": "On- Going",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 1,
+    "data": {
+      "Ai SEO": "Task ID",
+      "__EMPTY": "Task",
+      "__EMPTY_1": "Description",
+      "__EMPTY_2": "Status"
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 2,
+    "data": {
+      "Ai SEO": 1,
+      "__EMPTY": "Audit AI Discoverability",
+      "__EMPTY_1": "Test brand visibility across ChatGPT, Perplexity, Gemini, Claude, Grok, etc. for relevant queries.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 3,
+    "data": {
+      "Ai SEO": 2,
+      "__EMPTY": "Create AI.txt & LLM.txt Files",
+      "__EMPTY_1": "Add ai.txt and llm.txt to site root to guide AI crawlers with policies and preferred usage.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 4,
+    "data": {
+      "Ai SEO": 3,
+      "__EMPTY": "Optimize for Conversational Queries",
+      "__EMPTY_1": "Identify natural-language, FAQ-style questions and optimize website/blog content for them.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 5,
+    "data": {
+      "Ai SEO": 4,
+      "__EMPTY": "Structured Data Implementation",
+      "__EMPTY_1": "Add schema (FAQ, How-To, Product, LocalBusiness) to improve AI answer citations.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 6,
+    "data": {
+      "Ai SEO": 5,
+      "__EMPTY": "Enhance E-E-A-T Signals",
+      "__EMPTY_1": "Strengthen author bios, expertise signals, trust factors, and reference authoritative sources.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 7,
+    "data": {
+      "Ai SEO": 6,
+      "__EMPTY": "Conversational Content Creation",
+      "__EMPTY_1": "Publish at least 3 long-form blogs (1,750–2,250 words) optimized for LLM-friendly queries.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 8,
+    "data": {
+      "Ai SEO": 7,
+      "__EMPTY": "Monitor AI Rankings",
+      "__EMPTY_1": "Track presence in ChatGPT, Perplexity, and Google AI Overviews for target keywords.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 9,
+    "data": {
+      "Ai SEO": 8,
+      "__EMPTY": "Build Knowledge Graph",
+      "__EMPTY_1": "Connect brand entities with Wikipedia, Wikidata, LinkedIn, and structured mentions.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 10,
+    "data": {
+      "Ai SEO": 9,
+      "__EMPTY": "Upload to AI Directories",
+      "__EMPTY_1": "Register site in AI-focused crawlers (Perplexity Discovery, AI search submission forms).",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 11,
+    "data": {
+      "Ai SEO": 10,
+      "__EMPTY": "Optimize FAQs",
+      "__EMPTY_1": "Create an FAQ hub on site covering customer questions in conversational style.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 12,
+    "data": {
+      "Ai SEO": 11,
+      "__EMPTY": "Voice Search Optimization",
+      "__EMPTY_1": "Adjust meta titles, headers, and content for voice-query style phrases.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 13,
+    "data": {
+      "Ai SEO": 12,
+      "__EMPTY": "Generate AI Citations",
+      "__EMPTY_1": "Distribute press releases, guest posts, and thought-leadership content to increase LLM references.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 14,
+    "data": {
+      "Ai SEO": 13,
+      "__EMPTY": "Monitor Crawl Logs",
+      "__EMPTY_1": "Check server logs for AI bot activity (OpenAI GPTBot, PerplexityBot, Google-Extended).",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 15,
+    "data": {
+      "Ai SEO": 14,
+      "__EMPTY": "Build AI-Friendly Backlinks",
+      "__EMPTY_1": "Secure backlinks from AI-related sites, research portals, and knowledge hubs.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Ai SEO",
+    "rowIndex": 16,
+    "data": {
+      "Ai SEO": 15,
+      "__EMPTY": "Monthly AI Ranking Report",
+      "__EMPTY_1": "Summarize AI search visibility improvements and missed opportunities.",
+      "__EMPTY_2": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 1,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": "Task ID",
+      "__EMPTY": "Task",
+      "__EMPTY_1": "Description",
+      "__EMPTY_2": "Estimated Duration (Days)",
+      "__EMPTY_3": "Status",
+      "__EMPTY_4": "Comments"
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 2,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 1,
+      "__EMPTY": "Create Google Ads Account",
+      "__EMPTY_1": "Set up a brand-new Google Ads account, including billing setup and basic account structure.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 3,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 2,
+      "__EMPTY": "Conduct Competitor Research",
+      "__EMPTY_1": "Conduct research on competitors’ ad strategies, keywords, and bidding tactics to identify opportunities and threats.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 4,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 3,
+      "__EMPTY": "Perform Keyword Research",
+      "__EMPTY_1": "Conduct thorough keyword research to identify relevant keywords for targeting, focusing on both broad and specific terms related to the business.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 5,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 4,
+      "__EMPTY": "Plan Campaign Structure",
+      "__EMPTY_1": "Design an effective campaign structure, including the selection of campaign types (e.g., Search, Display) and organizing ad groups.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 6,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 5,
+      "__EMPTY": "Create Ad Copy",
+      "__EMPTY_1": "Write compelling ad copy for each ad group, including headlines, descriptions, and calls to action, to attract the target audience.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 7,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 6,
+      "__EMPTY": "Develop Ad Assets",
+      "__EMPTY_1": "Develop and optimize various ad assets, including images, headlines, and descriptions, ensuring they align with the campaign goals.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 8,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 7,
+      "__EMPTY": "Set Up Ad Extensions",
+      "__EMPTY_1": "Set up and optimize ad extensions (sitelinks, callouts, structured snippets) to enhance the ads and provide additional information to potential customers.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 9,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 8,
+      "__EMPTY": "Implement Conversion Tracking",
+      "__EMPTY_1": "Implement conversion tracking to measure the effectiveness of the campaigns, tracking actions like sign-ups and contact form submissions.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 10,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 9,
+      "__EMPTY": "Configure Audience Targeting",
+      "__EMPTY_1": "Set up audience targeting based on demographics, interests, and behaviors, including setting up remarketing lists if applicable.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 11,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 10,
+      "__EMPTY": "Set Up Bidding Strategy",
+      "__EMPTY_1": "Choose and configure an appropriate bidding strategy (manual or automated) to align with the campaign goals, such as maximizing clicks or conversions.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 12,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 11,
+      "__EMPTY": "Set Up Negative Keywords",
+      "__EMPTY_1": "Add negative keywords to prevent ads from appearing for irrelevant search queries, helping to reduce wasted ad spend.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 13,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 12,
+      "__EMPTY": "Configure Ad Scheduling",
+      "__EMPTY_1": "Set up ad scheduling to control when ads are shown, focusing on peak hours and days when the target audience is most active.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 14,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 13,
+      "__EMPTY": "Set Up Geographic Targeting",
+      "__EMPTY_1": "Configure geographic targeting to ensure ads are shown in relevant locations where the business operates or wants to attract customers.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 15,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 14,
+      "__EMPTY": "Optimize Landing Pages",
+      "__EMPTY_1": "Ensure landing pages are optimized for the ad campaigns, providing a seamless and relevant user experience that encourages conversions.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 16,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 15,
+      "__EMPTY": "Allocate Campaign Budgets",
+      "__EMPTY_1": "Set and allocate budgets for each campaign, balancing spend between different campaigns and ad groups based on expected performance.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 17,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 16,
+      "__EMPTY": "Integrate Google Analytics",
+      "__EMPTY_1": "Integrate Google Ads with Google Analytics to track detailed performance metrics and gain deeper insights into user behavior.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 18,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 17,
+      "__EMPTY": "Launch Campaigns",
+      "__EMPTY_1": "Launch the newly created campaigns and begin monitoring performance.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 19,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 18,
+      "__EMPTY": "Monitor Initial Performance",
+      "__EMPTY_1": "Closely monitor the performance of the campaigns in the first few days and weeks, making adjustments as needed to optimize results.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 20,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 19,
+      "__EMPTY": "Implement A/B Testing",
+      "__EMPTY_1": "Set up A/B testing for different ad copies, assets, landing pages, and bidding strategies to identify the most effective approaches.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 21,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 20,
+      "__EMPTY": "Perform Ongoing Optimization",
+      "__EMPTY_1": "Continuously optimize campaigns based on performance data, adjusting keywords, bids, ad copy, assets, and targeting to improve results over time.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Google Ads Road Map",
+    "rowIndex": 22,
+    "data": {
+      "                                     1st Month Google ads Road Map Activities ": 21,
+      "__EMPTY": "Generate Performance Reports",
+      "__EMPTY_1": "Generate regular performance reports to review with the client, highlighting key metrics and areas for improvement.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 1,
+    "data": {
+      "Social Media Setup & Optimization": "Task ID",
+      "__EMPTY": "Task",
+      "__EMPTY_1": "Description",
+      "__EMPTY_2": "Estimated Duration (Days)",
+      "__EMPTY_3": "Status",
+      "__EMPTY_4": "Comments"
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 2,
+    "data": {
+      "Social Media Setup & Optimization": 1,
+      "__EMPTY": "Create Social Media Accounts",
+      "__EMPTY_1": "Create new business accounts on Facebook, Instagram, and LinkedIn, ensuring profiles have correct name, handle, URL, logo, and bio.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 3,
+    "data": {
+      "Social Media Setup & Optimization": 2,
+      "__EMPTY": "Optimize Social Profiles",
+      "__EMPTY_1": "Review and optimize new profiles for completeness, branding consistency, and engagement potential.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 4,
+    "data": {
+      "Social Media Setup & Optimization": 3,
+      "__EMPTY": "Conduct Competitor Benchmarking",
+      "__EMPTY_1": "Analyze competitors’ content, engagement, and ad strategies to identify opportunities.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 5,
+    "data": {
+      "Social Media Setup & Optimization": 4,
+      "__EMPTY": "Define Content Pillars",
+      "__EMPTY_1": "Establish 3–4 key content themes (educational, promotional, behind-the-scenes, testimonials).",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 6,
+    "data": {
+      "Social Media Setup & Optimization": 5,
+      "__EMPTY": "Create Visual Branding Guidelines",
+      "__EMPTY_1": "Standardize post designs, fonts, colors, and tone for consistent brand identity.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 7,
+    "data": {
+      "Social Media Setup & Optimization": 6,
+      "__EMPTY": "Produce High-Quality Creatives",
+      "__EMPTY_1": "Design professional graphics, videos, and photos aligned with brand voice.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 8,
+    "data": {
+      "Social Media Setup & Optimization": 7,
+      "__EMPTY": "Develop Hashtag & Keyword Strategy",
+      "__EMPTY_1": "Research 30–50 relevant hashtags and trending social keywords to expand reach.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 9,
+    "data": {
+      "Social Media Setup & Optimization": 8,
+      "__EMPTY": "Set Post Frequency & Timing",
+      "__EMPTY_1": "Set posting schedule (e.g., 3–5 posts/week) at peak engagement times.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 10,
+    "data": {
+      "Social Media Setup & Optimization": 9,
+      "__EMPTY": "Set Up Community Engagement Process",
+      "__EMPTY_1": "Set up a process to reply to comments, DMs, and interact with followers daily to build relationships.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 11,
+    "data": {
+      "Social Media Setup & Optimization": 10,
+      "__EMPTY": "Implement A/B Testing",
+      "__EMPTY_1": "Test creatives, captions, and CTAs to identify top-performing content.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 12,
+    "data": {
+      "Social Media Setup & Optimization": 11,
+      "__EMPTY": "Generate Performance Reports",
+      "__EMPTY_1": "Provide initial performance reports with actionable recommendations.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "Social Media Road Map",
+    "rowIndex": 13,
+    "data": {
+      "Social Media Setup & Optimization": 12,
+      "__EMPTY": "Integrate Social Media with Website",
+      "__EMPTY_1": "Add social sharing buttons and embed feeds on the website for cross-promotion.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 1,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": "Task ID",
+      "__EMPTY": "Task",
+      "__EMPTY_1": "Description",
+      "__EMPTY_2": "Estimated Duration (Days)",
+      "__EMPTY_3": "Status",
+      "__EMPTY_4": "Comments"
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 2,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 1,
+      "__EMPTY": "Create and Verify GMB Profile",
+      "__EMPTY_1": "Set up a new Google My Business profile and verify ownership via postcard, phone, or email.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 3,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 2,
+      "__EMPTY": "Input Profile Information",
+      "__EMPTY_1": "Ensure all business information (name, address, phone number, website URL) is accurate and up-to-date during initial setup.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 4,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 3,
+      "__EMPTY": "Research Local Keywords",
+      "__EMPTY_1": "Identify and analyze relevant local keywords to improve local search visibility.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 5,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 4,
+      "__EMPTY": "Analyze Local Competitors",
+      "__EMPTY_1": "Research and analyze local competitors' GMB strategies to identify opportunities and areas for improvement.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 6,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 5,
+      "__EMPTY": "Optimize Business Description",
+      "__EMPTY_1": "Review and enhance the business description with relevant keywords, focusing on key services and unique selling points.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 7,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 6,
+      "__EMPTY": "Update Business Hours",
+      "__EMPTY_1": "Confirm that business hours are correct, including special hours for holidays or events.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 8,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 7,
+      "__EMPTY": "Select Business Categories",
+      "__EMPTY_1": "Review and update the primary and secondary business categories to ensure they accurately reflect the services offered.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 9,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 8,
+      "__EMPTY": "Add High-Quality Photos",
+      "__EMPTY_1": "Upload new, high-resolution photos of the business, including interior, exterior, products, and team members.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 10,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 9,
+      "__EMPTY": "Set Up Review Management Process",
+      "__EMPTY_1": "Set up a process to regularly monitor and respond to customer reviews, thanking them for positive feedback and addressing any concerns in negative reviews.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 11,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 10,
+      "__EMPTY": "Create GMB Posts (Initial)",
+      "__EMPTY_1": "Use the GMB 'Posts' feature to share initial updates, promotions, events, or news about the business.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 12,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 11,
+      "__EMPTY": "Add Business Attributes",
+      "__EMPTY_1": "Review and add relevant business attributes, such as 'wheelchair accessible' or 'family-friendly'.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 13,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 12,
+      "__EMPTY": "Enable Messaging Feature",
+      "__EMPTY_1": "Ensure the messaging feature is enabled for customer inquiries, and set up a process to monitor and respond to messages.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 14,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 13,
+      "__EMPTY": "Add and Optimize FAQs (Initial)",
+      "__EMPTY_1": "Add and update a Frequently Asked Questions (FAQs) section on the GMB profile, addressing common customer queries with clear and informative answers.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 15,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 14,
+      "__EMPTY": "Monitor GMB Insights",
+      "__EMPTY_1": "Set up and check GMB Insights to analyze customer interactions, search queries, and profile performance from launch.",
+      "__EMPTY_2": "ongoing",
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 16,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 15,
+      "__EMPTY": "Optimize for Local Keywords",
+      "__EMPTY_1": "Incorporate relevant local keywords into the GMB profile and posts to improve visibility in local searches.",
+      "__EMPTY_2": 2,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 17,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 16,
+      "__EMPTY": "Build Citations",
+      "__EMPTY_1": "Begin creating and managing citations to ensure that the business information is consistently listed across all relevant online directories.",
+      "__EMPTY_2": 3,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "GMB Road Map",
+    "rowIndex": 18,
+    "data": {
+      "                                                                                   1st Month GMB Road Map Activities ": 17,
+      "__EMPTY": "Integrate GMB with Analytics",
+      "__EMPTY_1": "Link GMB to Google Analytics and Search Console for comprehensive local tracking and insights.",
+      "__EMPTY_2": 1,
+      "__EMPTY_3": "Not Started "
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 1,
+    "data": {
+      "__EMPTY": 1,
+      "__EMPTY_1": "Home",
+      "__EMPTY_2": "URL",
+      "__EMPTY_3": "https://strouden.com/"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 2,
+    "data": {
+      "__EMPTY_2": "Title old",
+      "__EMPTY_3": "GEXFIX Official Distribution Partner of Assut Europe S.P.A."
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 3,
+    "data": {
+      "__EMPTY_2": "Title New",
+      "__EMPTY_3": " Top-Quality Medical Supplies Distributor in USA | Strouden "
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 4,
+    "data": {
+      "__EMPTY_2": "Description old",
+      "__EMPTY_3": "Description is missing!"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 5,
+    "data": {
+      "__EMPTY_2": "Description New",
+      "__EMPTY_3": "Strouden is a trusted distributor delivering quality medical supplies with fast shipping and low-cost solutions for clinics, hospitals & healthcare facilities."
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 6,
+    "data": {
+      "__EMPTY_2": "Primary Keywords",
+      "__EMPTY_3": " Volume",
+      "__EMPTY_4": "Secondary Keywords",
+      "__EMPTY_5": "Volume",
+      "__EMPTY_6": "LSI Keywords",
+      "__EMPTY_7": " Volume"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 7,
+    "data": {
+      "__EMPTY_2": "medical supplies",
+      "__EMPTY_3": "10K – 100K",
+      "__EMPTY_4": "top quality medical supplies",
+      "__EMPTY_5": "10 – 100\r",
+      "__EMPTY_6": "hospital medical supplies",
+      "__EMPTY_7": "100 – 1K\r"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 8,
+    "data": {
+      "__EMPTY_2": "medical supplies distributor",
+      "__EMPTY_3": "100 – 1K"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 9,
+    "data": {
+      "__EMPTY": 2,
+      "__EMPTY_1": "Shop",
+      "__EMPTY_2": "URL",
+      "__EMPTY_3": "https://strouden.com/shop"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 10,
+    "data": {
+      "__EMPTY_2": "Title old",
+      "__EMPTY_3": "Shop – Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 11,
+    "data": {
+      "__EMPTY_2": "Title New",
+      "__EMPTY_3": "Advanced Medical Supplies for Clinics & Hospitals | Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 12,
+    "data": {
+      "__EMPTY_2": "Description old",
+      "__EMPTY_3": "Description is missing!"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 13,
+    "data": {
+      "__EMPTY_2": "Description New",
+      "__EMPTY_3": "Buy medical supplies online at Strouden. Explore a wide range of healthcare products with competitive pricing, bulk order options, and fast nationwide shipping."
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 14,
+    "data": {
+      "__EMPTY_2": "Primary Keywords",
+      "__EMPTY_3": " Volume",
+      "__EMPTY_4": "Secondary Keywords",
+      "__EMPTY_5": "Volume",
+      "__EMPTY_6": "Navigational Keywords",
+      "__EMPTY_7": " Volume"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 15,
+    "data": {
+      "__EMPTY_2": "advanced medical supplies",
+      "__EMPTY_3": "1K – 10K",
+      "__EMPTY_4": "buy medical supplies",
+      "__EMPTY_5": "100 – 1K"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 16,
+    "data": {
+      "__EMPTY_4": "medical supplies online",
+      "__EMPTY_5": "1K – 10K"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 17,
+    "data": {
+      "__EMPTY": 3,
+      "__EMPTY_1": "Collections ",
+      "__EMPTY_2": "URL",
+      "__EMPTY_3": "https://strouden.com/collections/"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 18,
+    "data": {
+      "__EMPTY_2": "Title old",
+      "__EMPTY_3": "Collections – Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 19,
+    "data": {
+      "__EMPTY_2": "Title New",
+      "__EMPTY_3": "Healthcare Supply Collections in USA | Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 20,
+    "data": {
+      "__EMPTY_2": "Description old",
+      "__EMPTY_3": "Description is missing!"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 21,
+    "data": {
+      "__EMPTY_2": "Description New",
+      "__EMPTY_3": "Explore our medical supply collections chosen for quality and reliability. Industry-compliant products with affordable pricing, quick delivery & ongoing support."
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 22,
+    "data": {
+      "__EMPTY_2": "Primary Keywords",
+      "__EMPTY_3": " Volume",
+      "__EMPTY_4": "Secondary Keywords",
+      "__EMPTY_5": "Volume",
+      "__EMPTY_6": "Navigational Keywords",
+      "__EMPTY_7": " Volume"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 23,
+    "data": {
+      "__EMPTY_2": "healthcare supply",
+      "__EMPTY_3": "1K – 10K",
+      "__EMPTY_4": "medical supplies",
+      "__EMPTY_5": "10K – 100K"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 24,
+    "data": {
+      "__EMPTY": 4,
+      "__EMPTY_1": "Medical Supplies ",
+      "__EMPTY_2": "URL",
+      "__EMPTY_3": "https://strouden.com/product-category/medical-supplies/"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 25,
+    "data": {
+      "__EMPTY_2": "Title old",
+      "__EMPTY_3": "Medical Supplies – Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 26,
+    "data": {
+      "__EMPTY_2": "Title New",
+      "__EMPTY_3": " Affordable Medical Supplies & Equipment in USA | Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 27,
+    "data": {
+      "__EMPTY_2": "Description old",
+      "__EMPTY_3": "Description is missing!"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 28,
+    "data": {
+      "__EMPTY_2": "Description New",
+      "__EMPTY_3": "Browse medical supply collections including patient care items, diagnostic tools & specialized equipment. Reliable, compliant products with affordable pricing."
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 29,
+    "data": {
+      "__EMPTY_2": "Primary Keywords",
+      "__EMPTY_3": " Volume",
+      "__EMPTY_4": "Secondary Keywords",
+      "__EMPTY_5": "Volume",
+      "__EMPTY_6": "Navigational Keywords",
+      "__EMPTY_7": " Volume"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 30,
+    "data": {
+      "__EMPTY_2": "affordable medical supplies",
+      "__EMPTY_3": "1K – 10K\r",
+      "__EMPTY_4": " diagnostic tools",
+      "__EMPTY_5": "1K – 10K\r"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 31,
+    "data": {
+      "__EMPTY_2": "medical equipment",
+      "__EMPTY_3": "10K – 100K\r"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 32,
+    "data": {
+      "__EMPTY": 5,
+      "__EMPTY_1": "About Us",
+      "__EMPTY_2": "URL",
+      "__EMPTY_3": "https://strouden.com/about-us/"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 33,
+    "data": {
+      "__EMPTY_2": "Title old",
+      "__EMPTY_3": "About Us – Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 34,
+    "data": {
+      "__EMPTY_2": "Title New",
+      "__EMPTY_3": "About Stroudent | Your Trusted Medical Supplies Supplier "
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 35,
+    "data": {
+      "__EMPTY_2": "Description old",
+      "__EMPTY_3": "Description is missing!"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 36,
+    "data": {
+      "__EMPTY_2": "Description New",
+      "__EMPTY_3": "Learn about Strouden's commitment to healthcare excellence. Trusted medical supply distributor providing quality products, expert support & industry compliance."
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 37,
+    "data": {
+      "__EMPTY": 6,
+      "__EMPTY_1": "Blogs",
+      "__EMPTY_2": "URL",
+      "__EMPTY_3": "https://strouden.com/blogs/"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 38,
+    "data": {
+      "__EMPTY_2": "Title old",
+      "__EMPTY_3": "Blogs – Strouden"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 39,
+    "data": {
+      "__EMPTY_2": "Title New",
+      "__EMPTY_3": "Medical Supply Insights & Healthcare Tips | Strouden Blog"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 40,
+    "data": {
+      "__EMPTY_2": "Description old",
+      "__EMPTY_3": "Description is missing!"
+    }
+  },
+  {
+    "category": "SEO Meta Data",
+    "rowIndex": 41,
+    "data": {
+      "__EMPTY_2": "Description New",
+      "__EMPTY_3": "Explore Strouden's healthcare blog for expert insights on medical supplies, equipment selection, industry trends & best practices for clinical facilities."
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 1,
+    "data": {
+      "Products Based Competitors ": "No",
+      "__EMPTY": "Websites URL",
+      "__EMPTY_1": "Competitor Type"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 2,
+    "data": {
+      "Products Based Competitors ": "Surgical Blades Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 3,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.wpiinc.com/products/surgical/scalpels-blades/scalpel-blades?srsltid=AfmBOoq43VW5r7xLjzoihll0qLjkek_4MI22X4MROyrlyhEqTyMFsjgh",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 4,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://www.razorbladeco.com/surgical-blades",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 5,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://www.mycomedical.com/",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 6,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://www.havels.com/surgical-blades-2",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 7,
+    "data": {
+      "Products Based Competitors ": 5,
+      "__EMPTY": "https://cincinnatisurgical.com/2024/06/05/your-guide-to-surgical-blade-sizes-shapes-and-materials/",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 8,
+    "data": {
+      "Products Based Competitors ": "Foley Insertion Tray Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 9,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.strivemedical.com/product/bard-bardia-foley-insertion-trays/",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 10,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://www.medline.com/product/Medline-Foley-Catheter-Insertion-Trays/Z05-PF02110",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 11,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://www.amsino.com/en/products/foley-insertion-trays/foley-insertion-trays",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 12,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://www.bd.com/en-uk/products-and-solutions/products/product-families/bard-tray-foley-catheterisation-tray",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 13,
+    "data": {
+      "Products Based Competitors ": "Polysorb Suture Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 14,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.medtronic.com/en-us/healthcare-professionals/products/wound-closure/sutures/absorbable-sutures/polysorb-braided-absorbable-suture.html",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 15,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://www.jnjmedtech.com/en-US/product/ethicon-plus-antibacterial-sutures?gad_campaignid=12430012735&gad_source=1&gbraid=0AAAAABxR3nbYfmdgS1un_al0zR_VOMozA&gclid=CjwKCAjw_-3GBhAYEiwAjh9fUKqedjj6zMUnMgAq-I2tf6bXmhVgv8vbFl9nPpMFp_uMa4eEWjfa9xoCG7AQAvD_BwE&gclsrc=aw.ds&utm_campaign=ethicon-us-2024-plus_suture-competitive%3Bs%3Bmd%3Bbr%3Bsur%3Bhcp%3Bcom&utm_content=Competitive&utm_medium=cpc&utm_source=google&utm_term=polysorb%20suture",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 16,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://www.medline.com/product/Polysorb-Violet-Sutures/Z05-PF38177",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 17,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://mms.mckesson.com/product/511699/Covidien-SL-5691G",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 18,
+    "data": {
+      "Products Based Competitors ": 5,
+      "__EMPTY": "https://www.ciamedical.com/covidien-ul878-box-suture-2-0-polyester-gu-46-polysorb-violet-30-braid-36-bx?srsltid=AfmBOopiAf2FHHohGD2L4_pBYDoZPOdk9etMOLS4GvAzBBk6zXOPjAlh",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 19,
+    "data": {
+      "Products Based Competitors ": 6,
+      "__EMPTY": "https://www.hospeq.com/CL537-POLYSORB-Suture-Reverse-Size-0-Undyed-30-p/cvcl537.htm?srsltid=AfmBOoq4lKqUbgRDS01oh7CGRR_73yK7P6Mef9QXBctYU2bKWImZpdbM",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 20,
+    "data": {
+      "Products Based Competitors ": 7,
+      "__EMPTY": "https://www.mercedesscientific.com/medtronic-polysorb-suture-5-0-undyed-18-p-13-12-bx",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 21,
+    "data": {
+      "Products Based Competitors ": "Rayon Neuro Strip Sponge Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 22,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.deroyal.com/products/search-catalog-item/catalog-item-preview/ac-surgical-neurospongesinpattiesstrips",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 23,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://us.myteleflex.com/en/USD/All-Categories/Surgical-Instruments/General/Neuro-Sponges/p/su-NeuroSponges",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 24,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://medicom.com/product/neurological-sponges/",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 25,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://www.devinemedical.com/Neuro-Sponge-Rayon-p/315907.htm?srsltid=AfmBOopQ60HxSY3QH8fO-QietnrChaCn3hILvhD2icwf_X3FyxRQJXme",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 26,
+    "data": {
+      "Products Based Competitors ": "Veterinary Hypodermic Needle Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 27,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.air-tite-shop.com/p-73-air-tite-premium-vet-hypodermic-needles.aspx?variantid=893&srsltid=AfmBOopodnrULBqoK9y4wtsMt12O4rOZWjZTrsgGOwcG9JkWOHA-XkOb",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 28,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://jorvet.com/product/hypodermic-needles/",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 29,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://www.terumotmp.com/products/veterinary/sur-vet-hypodermic-needles.html",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 30,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://www.fishersci.com/shop/products/premium-hypodermic-needles-lab-vet-use/14817100",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 31,
+    "data": {
+      "Products Based Competitors ": 5,
+      "__EMPTY": "https://www.pattersonvet.com/Supplies/ProductItemFamily/242831/Needles?ss=242880",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 32,
+    "data": {
+      "Products Based Competitors ": "Criterion N200 Nitrile Exam Gloves Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 33,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.uline.com/Grp_366/Nitrile-Gloves?pricode=WF908&AdKeyword=nitrile%20exam%20glove&AdMatchtype=p&gad_source=1&gad_campaignid=51250672&gbraid=0AAAAAD_uetMC6S8IRh8YqP75drRihy_Xt&gclid=CjwKCAjw_-3GBhAYEiwAjh9fUHp_1fNw8BNFj-0aMgkX7tiQex8sxo9m2LvGAoJW9uT1vOTeYvVehBoCHs8QAvD_BwE",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 34,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://www.acesouthern.com/category/promos/criterion-gloves-promotion",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 35,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://www.suprememed.com/criterion-n200-nitrile-exam-gloves-blue-non-sterile-chemo-rated/?srsltid=AfmBOopytP6GaFbWDUIOSX60zE8IzaSyxTULamjuQLXroCqUH7_jPn8C",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 36,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://medexsupply.com/henry-schein-criterion-n200-nitrile-exam-gloves-x-small-black-non-sterile-5703487/?srsltid=AfmBOoq_gIvgJF30vTXOzDUn_IFI_MjT639ZmEVuFVMN9aeB6PgS7goX",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 37,
+    "data": {
+      "Products Based Competitors ": "Cover-Roll Bandage Elastic Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 38,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.bandagesplus.com/bandaging-supplies/bandages/adhesive-bandages/cover-roll-stretch?srsltid=AfmBOopIZqn2TBZM4wEvClhObBCXwZYRWbutfwYmCMEOVe8EHoT1B_5t",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 39,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://www.exmed.net/bsn-medical-cover-roll-stretch-non-woven-adhesive-bandage",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 40,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://woundreference.com/p/topic?id=cover-roll-stretch",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 41,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://www.ithacasports.com/corost12ba.html?srsltid=AfmBOorIkhjuvps58WCGFCKfa_gouabKnrYBvXXwDdy9AsqSB74PDv7j",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 42,
+    "data": {
+      "Products Based Competitors ": "Cover-Roll Bandage Elastic Related Competitors"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 43,
+    "data": {
+      "Products Based Competitors ": 1,
+      "__EMPTY": "https://www.bandagesplus.com/bandaging-supplies/bandages/adhesive-bandages/cover-roll-stretch?srsltid=AfmBOopIZqn2TBZM4wEvClhObBCXwZYRWbutfwYmCMEOVe8EHoT1B_5t",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 44,
+    "data": {
+      "Products Based Competitors ": 2,
+      "__EMPTY": "https://www.exmed.net/bsn-medical-cover-roll-stretch-non-woven-adhesive-bandage",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 45,
+    "data": {
+      "Products Based Competitors ": 3,
+      "__EMPTY": "https://woundreference.com/p/topic?id=cover-roll-stretch",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Competitors",
+    "rowIndex": 46,
+    "data": {
+      "Products Based Competitors ": 4,
+      "__EMPTY": "https://www.ithacasports.com/corost12ba.html?srsltid=AfmBOorIkhjuvps58WCGFCKfa_gouabKnrYBvXXwDdy9AsqSB74PDv7j",
+      "__EMPTY_1": "Search Term Competitor"
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 1,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "Keywords",
+      "__EMPTY": "Intent",
+      "__EMPTY_1": "Volume",
+      "__EMPTY_2": "KD",
+      "__EMPTY_3": "CPC"
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 2,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 27100,
+      "__EMPTY_2": 75,
+      "__EMPTY_3": 1.33
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 3,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical equipment",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 14800,
+      "__EMPTY_2": 72,
+      "__EMPTY_3": 1.69
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 4,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supply",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 12100,
+      "__EMPTY_2": 77,
+      "__EMPTY_3": 1.33
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 5,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical equipment and supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 6600,
+      "__EMPTY_2": 69,
+      "__EMPTY_3": 1.33
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 6,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supplier",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 2900,
+      "__EMPTY_2": 78,
+      "__EMPTY_3": 1.33
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 7,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "reliable medical supply",
+      "__EMPTY": "Navigational, Commercial",
+      "__EMPTY_1": 2900,
+      "__EMPTY_2": 44,
+      "__EMPTY_3": 1.71
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 8,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical equipment supplier",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 2400,
+      "__EMPTY_2": 79,
+      "__EMPTY_3": 1.33
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 9,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical equipment supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 2400,
+      "__EMPTY_2": 69,
+      "__EMPTY_3": 1.33
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 10,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "us medical supply",
+      "__EMPTY": "Navigational, Commercial",
+      "__EMPTY_1": 1900,
+      "__EMPTY_2": 77,
+      "__EMPTY_3": 5
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 11,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "affordable medical supply",
+      "__EMPTY": "Navigational, Commercial",
+      "__EMPTY_1": 1600,
+      "__EMPTY_2": 49,
+      "__EMPTY_3": 1.22
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 12,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "advanced medical supply",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 1300,
+      "__EMPTY_2": 38,
+      "__EMPTY_3": 1.51
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 13,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supplies online",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 1300,
+      "__EMPTY_2": 71,
+      "__EMPTY_3": 1.43
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 14,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "durable medical equipment & medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 1000,
+      "__EMPTY_2": 61,
+      "__EMPTY_3": 1.14
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 15,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supply delivery",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 1000,
+      "__EMPTY_2": 22,
+      "__EMPTY_3": 0.98
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 16,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "united states medical supply",
+      "__EMPTY": "Navigational",
+      "__EMPTY_1": 1000,
+      "__EMPTY_2": 73,
+      "__EMPTY_3": 5
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 17,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "wholesale medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 1000,
+      "__EMPTY_2": 65,
+      "__EMPTY_3": 1.88
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 18,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "advance medical supply",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 720,
+      "__EMPTY_2": 25,
+      "__EMPTY_3": 2.06
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 19,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "american medical supply",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 720,
+      "__EMPTY_2": 45,
+      "__EMPTY_3": 1.98
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 20,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "us medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 720,
+      "__EMPTY_2": 62,
+      "__EMPTY_3": 3.95
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 21,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "usa medical supply",
+      "__EMPTY": "Navigational",
+      "__EMPTY_1": 720,
+      "__EMPTY_2": 65,
+      "__EMPTY_3": 3.95
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 22,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "bulk medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 590,
+      "__EMPTY_2": 56,
+      "__EMPTY_3": 1.48
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 23,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "professional medical supply",
+      "__EMPTY": "Transactional",
+      "__EMPTY_1": 590,
+      "__EMPTY_2": 35,
+      "__EMPTY_3": 2.17
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 24,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "buy medical supplies",
+      "__EMPTY": "Transactional",
+      "__EMPTY_1": 480,
+      "__EMPTY_2": 68,
+      "__EMPTY_3": 1.91
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 25,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "cheap medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 480,
+      "__EMPTY_2": 65,
+      "__EMPTY_3": 1.07
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 26,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "affordable medical supplies",
+      "__EMPTY": "Navigational, Commercial",
+      "__EMPTY_1": 390,
+      "__EMPTY_2": 50,
+      "__EMPTY_3": 1.22
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 27,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "affordable medical equipment",
+      "__EMPTY": "Navigational, Commercial",
+      "__EMPTY_1": 320,
+      "__EMPTY_2": 39,
+      "__EMPTY_3": 1.03
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 28,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supplies distributor",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 140,
+      "__EMPTY_2": 75,
+      "__EMPTY_3": 4.87
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 29,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "durable medical equipment distributors",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 110,
+      "__EMPTY_2": 39,
+      "__EMPTY_3": 2.03
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 30,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical supplies distribution",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 90,
+      "__EMPTY_2": 69,
+      "__EMPTY_3": 2.87
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 31,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "quality medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 50,
+      "__EMPTY_2": 37,
+      "__EMPTY_3": 1.65
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 32,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "distributor medical",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 30,
+      "__EMPTY_2": 56,
+      "__EMPTY_3": 3.83
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 33,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "largest medical supply distributors",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 30,
+      "__EMPTY_2": 12,
+      "__EMPTY_3": 2.16
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 34,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "low cost medical supply",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 30,
+      "__EMPTY_2": 58,
+      "__EMPTY_3": 1.64
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 35,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical equipment distribution",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 30,
+      "__EMPTY_2": 53,
+      "__EMPTY_3": 1.86
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 36,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "wholesale distributor of medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 30,
+      "__EMPTY_2": 65,
+      "__EMPTY_3": 2.47
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 37,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "healthcare supply distributors",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 69,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 38,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "hospital supply distributors",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 72,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 39,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "largest healthcare distributors",
+      "__EMPTY": "Informational, Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 12,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 40,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "largest medical device distributors",
+      "__EMPTY": "Informational, Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 22,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 41,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical equipment wholesale distributors",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 61,
+      "__EMPTY_3": 2.4
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 42,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical surgical distributors",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 65,
+      "__EMPTY_3": 6.56
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 43,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "us medical distributors",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 64,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 44,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "wholesale medical distributors",
+      "__EMPTY": "Informational, Commercial",
+      "__EMPTY_1": 20,
+      "__EMPTY_2": 47,
+      "__EMPTY_3": 6.14
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 45,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "dedicated distribution medical supply",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 10,
+      "__EMPTY_2": 38,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 46,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "distribution of surgical supplies",
+      "__EMPTY": "Informational",
+      "__EMPTY_1": 0,
+      "__EMPTY_2": 40,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 47,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "large medical distributors",
+      "__EMPTY": "Commercial",
+      "__EMPTY_1": 0,
+      "__EMPTY_2": 55,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 48,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "medical items distributor",
+      "__EMPTY": "Informational, Commercial",
+      "__EMPTY_1": 0,
+      "__EMPTY_2": 63,
+      "__EMPTY_3": 0
+    }
+  },
+  {
+    "category": "SEO Keywords Research",
+    "rowIndex": 49,
+    "data": {
+      "KEYWORDS FOR STROUDEN": "top quality medical supplies",
+      "__EMPTY": "Commercial",
+      "__EMPTY_2": 64
+    }
+  }
+]

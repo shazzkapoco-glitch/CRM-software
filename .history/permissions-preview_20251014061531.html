@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permissions Settings Preview - Napollo CRM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header-demo {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: #f7fafc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .user-info {
+            font-size: 12px;
+            color: #718096;
+            margin-right: 10px;
+        }
+
+        .dialog-overlay {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dialog-header {
+            padding: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dialog-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a202c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .dialog-description {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f7fafc;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 500;
+            color: #718096;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+            min-width: 150px;
+        }
+
+        .tab:hover {
+            background: #edf2f7;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-badge {
+            display: block;
+            font-size: 11px;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .tab.active .tab-badge {
+            background: #667eea;
+            color: white;
+        }
+
+        .dialog-content {
+            padding: 24px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .role-card {
+            background: #f7fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .role-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .role-description {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .permission-group {
+            margin-bottom: 32px;
+        }
+
+        .group-header {
+            margin-bottom: 16px;
+        }
+
+        .group-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .group-description {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .permission-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .permission-item:hover {
+            border-color: #cbd5e0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .permission-info {
+            flex: 1;
+        }
+
+        .permission-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .permission-description {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background: #cbd5e0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle.on {
+            background: #667eea;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle.on .toggle-thumb {
+            left: 25px;
+        }
+
+        .dialog-footer {
+            padding: 20px 24px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f7fafc;
+        }
+
+        .btn-reset {
+            color: #718096;
+            border-color: #cbd5e0;
+        }
+
+        .btn-reset:hover {
+            background: #edf2f7;
+        }
+
+        .btn-save {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .btn-save:hover {
+            background: #38a169;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+        }
+
+        .separator {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 24px 0;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                min-width: auto;
+            }
+        }
+
+        .highlight {
+            animation: highlight 2s ease-in-out infinite;
+        }
+
+        @keyframes highlight {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(102, 126, 234, 0.3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Demo -->
+        <div class="header-demo">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">N</div>
+                    <div class="header-title">Napollo Project CRM</div>
+                </div>
+                <div class="header-buttons">
+                    <button class="btn">
+                        <span class="icon">🏢</span>
+                        Add Client
+                    </button>
+                    <button class="btn">
+                        <span class="icon">📁</span>
+                        Manage Categories
+                    </button>
+                    <button class="btn btn-primary">
+                        <span class="icon">➕</span>
+                        Add Task
+                    </button>
+                    <button class="btn">
+                        <span class="icon">👥</span>
+                        Manage Users
+                    </button>
+                    <button class="btn btn-primary highlight" onclick="scrollToDialog()">
+                        <span class="icon">⚙️</span>
+                        Permissions Settings
+                    </button>
+                    <span class="user-info">John Doe (full_admin)</span>
+                    <button class="btn">
+                        <span class="icon">🚪</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Permissions Dialog -->
+        <div class="dialog-overlay" id="dialog">
+            <div class="dialog-header">
+                <div class="dialog-title">
+                    <span class="icon">⚙️</span>
+                    Role Permissions Settings
+                </div>
+                <div class="dialog-description">
+                    Configure granular permissions for each role. Changes apply immediately after saving.
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab" onclick="showRole('viewer')">
+                    Viewer
+                    <span class="tab-badge">1/10</span>
+                </button>
+                <button class="tab" onclick="showRole('task-creator')">
+                    Task Creator
+                    <span class="tab-badge">7/10</span>
+                </button>
+                <button class="tab" onclick="showRole('limited-admin')">
+                    Limited Admin
+                    <span class="tab-badge">12/15</span>
+                </button>
+                <button class="tab active" onclick="showRole('full-admin')">
+                    Full Admin
+                    <span class="tab-badge">15/15</span>
+                </button>
+            </div>
+
+            <div class="dialog-content">
+                <div class="role-card">
+                    <div class="role-title">Full Admin</div>
+                    <div class="role-description">Has complete control over the system</div>
+                </div>
+
+                <!-- Task Viewing -->
+                <div class="permission-group">
+                    <div class="group-header">
+                        <div class="group-title">📋 Task Viewing</div>
+                        <div class="group-description">Control access to view tasks</div>
+                    </div>
+                    
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">View Tasks</div>
+                            <div class="permission-description">Can view all tasks in the system</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="separator"></div>
+
+                <!-- Task Editing -->
+                <div class="permission-group">
+                    <div class="group-header">
+                        <div class="group-title">✏️ Task Editing</div>
+                        <div class="group-description">Control what task properties can be modified</div>
+                    </div>
+                    
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Edit Task Title</div>
+                            <div class="permission-description">Can change the title of tasks</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Edit Task Description</div>
+                            <div class="permission-description">Can modify task descriptions</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Change Status</div>
+                            <div class="permission-description">Can update task status (Not Started, In Progress, etc.)</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Change Assigned To</div>
+                            <div class="permission-description">Can reassign tasks to different team members</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="separator"></div>
+
+                <!-- Task Management -->
+                <div class="permission-group">
+                    <div class="group-header">
+                        <div class="group-title">📝 Task Management</div>
+                        <div class="group-description">Create and delete tasks</div>
+                    </div>
+                    
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Add Task</div>
+                            <div class="permission-description">Can create new tasks</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Delete Task</div>
+                            <div class="permission-description">Can delete existing tasks</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="separator"></div>
+
+                <!-- Assets & Comments -->
+                <div class="permission-group">
+                    <div class="group-header">
+                        <div class="group-title">📎 Assets & Comments</div>
+                        <div class="group-description">Manage task attachments and comments</div>
+                    </div>
+                    
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Add Assets</div>
+                            <div class="permission-description">Can upload files and attachments to tasks</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Delete Assets</div>
+                            <div class="permission-description">Can remove files and attachments from tasks</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Add Comments</div>
+                            <div class="permission-description">Can add comments to tasks</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="separator"></div>
+
+                <!-- Administrative -->
+                <div class="permission-group">
+                    <div class="group-header">
+                        <div class="group-title">👔 Administrative</div>
+                        <div class="group-description">System-level permissions</div>
+                    </div>
+                    
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Add Client</div>
+                            <div class="permission-description">Can add new clients to the system</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Delete Client</div>
+                            <div class="permission-description">Can remove clients from the system</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Manage Categories</div>
+                            <div class="permission-description">Can add/edit/delete task categories</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Manage Users</div>
+                            <div class="permission-description">Can approve/reject users and modify their roles</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="permission-item">
+                        <div class="permission-info">
+                            <div class="permission-label">Manage Permissions</div>
+                            <div class="permission-description">Can access and modify role permissions (this setting)</div>
+                        </div>
+                        <div class="toggle on" onclick="togglePermission(this)">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button class="btn btn-reset" onclick="showResetConfirm()">
+                    <span class="icon">🔄</span>
+                    Reset to Defaults
+                </button>
+                <button class="btn btn-save" onclick="showSaveConfirm()">
+                    <span class="icon">💾</span>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePermission(toggle) {
+            toggle.classList.toggle('on');
+        }
+
+        function showRole(role) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.closest('.tab').classList.add('active');
+            
+            // In real app, this would load different role data
+            alert('In the real app, this would show permissions for: ' + role);
+        }
+
+        function scrollToDialog() {
+            document.getElementById('dialog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showSaveConfirm() {
+            alert('✓ Success\n\nPermissions saved successfully.\nChanges will apply immediately.');
+        }
+
+        function showResetConfirm() {
+            if (confirm('Are you sure you want to reset all permissions to their default values?')) {
+                alert('Permissions have been reset to defaults.');
+            }
+        }
+
+        // Auto-scroll to dialog on load
+        setTimeout(() => {
+            scrollToDialog();
+        }, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
+import obfuscator from "vite-plugin-javascript-obfuscator";
+
+// https://vitejs.dev/config/
+export default defineConfig(({ mode }) => ({
+  server: {
+    host: "::",
+    port: 8080,
+  },
+  plugins: [
+    react(),
+    // Temporarily disabled obfuscator for successful build
+    // mode === "production" && obfuscator({
+    //   options: {
+    //     compact: true,
+    //     controlFlowFlattening: true,
+    //     controlFlowFlatteningThreshold: 0.75,
+    //     deadCodeInjection: true,
+    //     deadCodeInjectionThreshold: 0.4,
+    //     debugProtection: false,
+    //     debugProtectionInterval: 0,
+    //     disableConsoleOutput: true,
+    //     identifierNamesGenerator: 'hexadecimal',
+    //     log: false,
+    //     numbersToExpressions: true,
+    //     renameGlobals: false,
+    //     selfDefending: true,
+    //     simplify: true,
+    //     splitStrings: true,
+    //     splitStringsChunkLength: 10,
+    //     stringArray: true,
+    //     stringArrayCallsTransform: true,
+    //     stringArrayEncoding: ['base64'],
+    //     stringArrayIndexShift: true,
+    //     stringArrayRotate: true,
+    //     stringArrayShuffle: true,
+    //     stringArrayWrappersCount: 2,
+    //     stringArrayWrappersChainedCalls: true,
+    //     stringArrayWrappersParametersMaxCount: 4,
+    //     stringArrayWrappersType: 'function',
+    //     stringArrayThreshold: 0.75,
+    //     transformObjectKeys: true,
+    //     unicodeEscapeSequence: false
+    //   }
+    // }),
+  ].filter(Boolean),
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "react": path.resolve(__dirname, "./node_modules/react"),
+      "react-dom": path.resolve(__dirname, "./node_modules/react-dom"),
+    },
+    dedupe: ["react", "react-dom"],
+  },
+  build: {
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+      mangle: true,
+      format: {
+        comments: false,
+      },
+    },
+    sourcemap: false, // Disable source maps in production
+  },
+}));

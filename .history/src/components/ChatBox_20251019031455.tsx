@@ -1,0 +1,465 @@
+import { useState, useRef, useEffect } from 'react';
+import { MessageSquare, Send, X, Minimize2, Maximize2, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { supabase } from '@/lib/supabase';
+import { toast } from 'sonner';
+
+interface Message {
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: Date;
+}
+
+interface ChatBoxProps {
+  tasks: any[];
+  clients: any[];
+  assignees: any[];
+}
+
+export function ChatBox({ tasks, clients, assignees }: ChatBoxProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      role: 'assistant',
+      content: "Hi! I'm your Napollo CRM assistant with complete access to your database. I can provide detailed insights about:\n\n• Individual team member tasks (e.g., 'Show me all tasks for Shahzaib')\n• Task status breakdowns ('How many tasks are in progress?')\n• Overdue tasks ('What tasks are overdue?')\n• Client-specific information ('Show me tasks for Client X')\n• Detailed task lists with categories and due dates\n• Team workload analysis\n\nAsk me anything about your tasks, team members, or clients!",
+      timestamp: new Date()
+    }
+  ]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedModel, setSelectedModel] = useState<'gemini-2.0-flash-exp' | 'gemini-2.5-flash-exp'>('gemini-2.0-flash-exp');
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Helper function to find client name - handles both string and number IDs, and both camelCase and snake_case
+  const getClientName = (task: any): string => {
+    // Try to get client_id or clientId from task
+    const clientId = task?.client_id ?? task?.clientId;
+    
+    if (!clientId && clientId !== 0) return 'Unknown';
+    
+    // Try direct match first
+    let client = clients.find(c => c.id === clientId);
+    
+    // If not found and clientId is a number, try comparing with string
+    if (!client && typeof clientId === 'number') {
+      client = clients.find(c => String(c.id) === String(clientId) || Number(c.id) === clientId);
+    }
+    
+    // If not found and clientId is a string, try comparing with number
+    if (!client && typeof clientId === 'string') {
+      client = clients.find(c => String(c.id) === clientId || c.id === parseInt(clientId) || Number(c.id) === Number(clientId));
+    }
+    
+    return client?.name || `Unknown (ID: ${clientId})`;
+  };
+
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  // Generate context about the database for Gemini
+  const generateContext = () => {
+    // Debug: Log first task and first client to check ID types
+    if (tasks.length > 0 && clients.length > 0) {
+      console.log('🔍 Debug - First task:', tasks[0].task);
+      console.log('🔍 Debug - First task client_id:', tasks[0].client_id, 'type:', typeof tasks[0].client_id);
+      console.log('🔍 Debug - First task clientId:', tasks[0].clientId, 'type:', typeof tasks[0].clientId);
+      console.log('🔍 Debug - First client id:', clients[0].id, 'type:', typeof clients[0].id);
+      console.log('🔍 Debug - Client match test:', getClientName(tasks[0]));
+    }
+
+    const totalTasks = tasks.length;
+    const tasksByStatus = tasks.reduce((acc, task) => {
+      acc[task.status] = (acc[task.status] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    const tasksByClient = tasks.reduce((acc, task) => {
+      const clientName = getClientName(task);
+      acc[clientName] = (acc[clientName] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    const tasksByAssignee = tasks.reduce((acc, task) => {
+      const assigneeName = task.assignedTo || 'Unassigned';
+      acc[assigneeName] = (acc[assigneeName] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    const overdueTasks = tasks.filter(task => {
+      if (!task.dueDate) return false;
+      const dueDate = new Date(task.dueDate);
+      return dueDate < new Date() && task.status !== 'Completed';
+    });
+
+    const completedToday = tasks.filter(task => {
+      if (!task.completedDate) return false;
+      const completed = new Date(task.completedDate);
+      const today = new Date();
+      return completed.toDateString() === today.toDateString();
+    });
+
+    // Generate detailed task lists for each person
+    const tasksByPerson: Record<string, any[]> = {};
+    tasks.forEach(task => {
+      const assignedToField = task.assignedTo || 'Unassigned';
+      
+      // Split by comma to handle multiple assignees (e.g., "Ayesha, Shahzaib")
+      const assignees = assignedToField.split(',').map(name => name.trim());
+      
+      assignees.forEach(assignee => {
+        if (!tasksByPerson[assignee]) {
+          tasksByPerson[assignee] = [];
+        }
+        tasksByPerson[assignee].push(task);
+      });
+    });
+
+    // Debug: Log task distribution and statuses
+    console.log('📊 Tasks by Person:', Object.keys(tasksByPerson).map(person => 
+      `${person}: ${tasksByPerson[person].length} tasks`
+    ));
+    
+    // Debug: Specifically check Shahzaib's tasks
+    if (tasksByPerson['Shahzaib']) {
+      console.log('\n🔍 SHAHZAIB Tasks Detail:');
+      tasksByPerson['Shahzaib'].forEach((t, idx) => {
+        console.log(`  ${idx + 1}. "${t.task}"`);
+        console.log(`     Status: "${t.status}"`);
+        console.log(`     Assigned To: "${t.assignedTo}"`);
+        console.log(`     Status lowercase: "${t.status?.toLowerCase()}"`);
+        console.log(`     Matches "in-progress"? ${t.status?.toLowerCase() === 'in-progress'}`);
+        console.log(`     Matches "In Progress"? ${t.status === 'In Progress'}`);
+      });
+    }
+    
+    // Debug: Check unique status values
+    const uniqueStatuses = new Set(tasks.map(t => t.status));
+    console.log('\n📝 Unique task statuses:', Array.from(uniqueStatuses));
+
+    // Create detailed person reports
+    const personReports = Object.entries(tasksByPerson).map(([person, personTasks]) => {
+      console.log(`\n👤 ${person} - Total tasks: ${personTasks.length}`);
+      console.log('   Statuses:', personTasks.map(t => t.status).join(', '));
+      
+      const byStatus = personTasks.reduce((acc, t) => {
+        acc[t.status] = (acc[t.status] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>);
+
+      // Use case-insensitive matching for status
+      const inProgress = personTasks.filter(t => t.status?.toLowerCase() === 'in-progress' || t.status === 'In Progress');
+      const inReview = personTasks.filter(t => t.status === 'In Review');
+      const notStarted = personTasks.filter(t => t.status === 'Not Started');
+      const completed = personTasks.filter(t => t.status === 'Completed');
+      const overdue = personTasks.filter(t => {
+        if (!t.dueDate) return false;
+        return new Date(t.dueDate) < new Date() && t.status !== 'Completed';
+      });
+      
+      console.log(`   In Progress: ${inProgress.length}, In Review: ${inReview.length}, Not Started: ${notStarted.length}`);
+
+      return `
+${person.toUpperCase()}:
+  Total Tasks: ${personTasks.length}
+  - Completed: ${byStatus['Completed'] || 0}
+  - In Progress: ${byStatus['In-progress'] || byStatus['In Progress'] || 0}
+  - In Review: ${byStatus['In Review'] || 0}
+  - Not Started: ${byStatus['Not Started'] || 0}
+  - Overdue: ${overdue.length}
+
+  IN PROGRESS TASKS:
+${inProgress.length > 0 ? inProgress.map(t => {
+  const client = getClientName(t);
+  return `    • ${t.task}\n      Client: ${client}\n      Category: ${t.category}\n      Due: ${t.dueDate || 'No due date'}\n      Assigned: ${t.assignedTo}\n    ──────────────`;
+}).join('\n') : '    (none)'}
+
+  IN REVIEW TASKS:
+${inReview.length > 0 ? inReview.map(t => {
+  const client = getClientName(t);
+  return `    • ${t.task}\n      Client: ${client}\n      Category: ${t.category}\n      Due: ${t.dueDate || 'No due date'}\n      Assigned: ${t.assignedTo}\n    ──────────────`;
+}).join('\n') : '    (none)'}
+
+  NOT STARTED TASKS:
+${notStarted.length > 0 ? notStarted.map(t => {
+  const client = getClientName(t);
+  return `    • ${t.task}\n      Client: ${client}\n      Category: ${t.category}\n      Due: ${t.dueDate || 'No due date'}\n      Assigned: ${t.assignedTo}\n    ──────────────`;
+}).join('\n') : '    (none)'}
+
+  OVERDUE TASKS:
+${overdue.length > 0 ? overdue.map(t => {
+  const client = getClientName(t);
+  return `    • ${t.task}\n      Client: ${client}\n      Due: ${t.dueDate}\n      Assigned: ${t.assignedTo}\n    ──────────────`;
+}).join('\n') : '    (none)'}
+`;
+    }).join('\n---\n');
+
+    // Detailed client reports
+    const clientReports = clients.map(client => {
+      const clientTasks = tasks.filter(t => {
+        const taskClientId = t.client_id ?? t.clientId;
+        return String(taskClientId) === String(client.id) || Number(taskClientId) === Number(client.id);
+      });
+      const byStatus = clientTasks.reduce((acc, t) => {
+        acc[t.status] = (acc[t.status] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>);
+
+      return `
+CLIENT: ${client.name}
+  Total Tasks: ${clientTasks.length}
+  Status Breakdown: Completed: ${byStatus['Completed'] || 0}, In Progress: ${byStatus['In-progress'] || 0}, In Review: ${byStatus['In Review'] || 0}, Not Started: ${byStatus['Not Started'] || 0}
+  Recent Tasks:
+${clientTasks.slice(-3).map(t => `    • [${t.status}] ${t.task} (Assigned: ${t.assignedTo || 'Unassigned'}, Due: ${t.dueDate || 'No due date'})`).join('\n')}
+`;
+    }).join('\n');
+
+    return `
+You are a highly intelligent AI assistant for the Napollo CRM Task Management System. You have complete access to the database and can provide detailed insights.
+
+When answering questions:
+- Be specific and detailed
+- List actual task names when asked
+- Include relevant details (client, due date, category)
+- Format lists clearly with bullet points
+- Be conversational and helpful
+- If asked about a person's tasks, show ALL their tasks in each status category
+- If asked "how many tasks are remaining", include In Progress, In Review, and Not Started tasks
+
+=== DATABASE OVERVIEW ===
+Total Tasks: ${totalTasks}
+Total Clients: ${clients.length}
+Total Team Members: ${assignees.length}
+Overdue Tasks: ${overdueTasks.length}
+Completed Today: ${completedToday.length}
+
+OVERALL STATUS BREAKDOWN:
+${Object.entries(tasksByStatus).map(([status, count]) => `- ${status}: ${count} tasks`).join('\n')}
+
+=== DETAILED TEAM MEMBER REPORTS ===
+${personReports}
+
+=== CLIENT SUMMARIES ===
+${clientReports}
+
+=== ALL OVERDUE TASKS ===
+${overdueTasks.length > 0 ? overdueTasks.map(task => {
+  const client = getClientName(task);
+  return `• ${task.task}
+  Status: ${task.status}
+  Client: ${client}
+  Assigned: ${task.assignedTo || 'Unassigned'}
+  Due: ${task.dueDate}
+  Category: ${task.category}
+──────────────────────`;
+}).join('\n') : 'No overdue tasks'}
+
+=== RECENT ACTIVITY (Last 10 Tasks) ===
+${tasks.slice(-10).map(task => {
+  const client = getClientName(task);
+  return `• ${task.task}
+  Status: ${task.status}
+  Client: ${client}
+  Assigned: ${task.assignedTo || 'Unassigned'}
+  Due: ${task.dueDate || 'No due date'}
+  Category: ${task.category}
+──────────────────────`;
+}).join('\n')}
+
+Remember: Provide comprehensive, detailed answers with actual task names and relevant information!
+`;
+  };
+
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return;
+
+    const userMessage: Message = {
+      role: 'user',
+      content: input.trim(),
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsLoading(true);
+
+    try {
+      // Prepare messages with context
+      const context = generateContext();
+      const messagesWithContext = [
+        { role: 'user', content: context },
+        ...messages.map(m => ({ role: m.role, content: m.content })),
+        { role: 'user', content: input.trim() }
+      ];
+
+      // Call Gemini API via Supabase Edge Function
+      const { data, error } = await supabase.functions.invoke('gemini-chat', {
+        body: {
+          messages: messagesWithContext,
+          max_tokens: 4096, // Increased for detailed responses
+          model: selectedModel
+        }
+      });
+
+      if (error) throw error;
+
+      const assistantMessage: Message = {
+        role: 'assistant',
+        content: data.reply,
+        timestamp: new Date()
+      };
+
+      setMessages(prev => [...prev, assistantMessage]);
+    } catch (error) {
+      console.error('Chat error:', error);
+      toast.error('Failed to get response. Please try again.');
+      
+      const errorMessage: Message = {
+        role: 'assistant',
+        content: "I'm sorry, I encountered an error. Please try again or rephrase your question.",
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  if (!isOpen) {
+    return (
+      <Button
+        onClick={() => setIsOpen(true)}
+        className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50 bg-primary hover:bg-primary/90"
+        size="icon"
+      >
+        <MessageSquare className="h-6 w-6" />
+      </Button>
+    );
+  }
+
+  return (
+    <div
+      className={`fixed bottom-6 right-6 bg-card border border-border rounded-lg shadow-2xl z-50 flex flex-col transition-all duration-300 ${
+        isMinimized ? 'h-14 w-80' : 'h-[600px] w-96'
+      }`}
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between p-4 border-b border-border bg-primary/5 rounded-t-lg">
+        <div className="flex items-center gap-2">
+          <MessageSquare className="h-5 w-5 text-primary" />
+          <div>
+            <h3 className="font-semibold text-sm">CRM Assistant</h3>
+            <p className="text-xs text-muted-foreground">Powered by Gemini AI</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={() => setIsMinimized(!isMinimized)}
+          >
+            {isMinimized ? <Maximize2 className="h-4 w-4" /> : <Minimize2 className="h-4 w-4" />}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={() => setIsOpen(false)}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+
+      {!isMinimized && (
+        <>
+          {/* Model Selector */}
+          <div className="px-4 py-2 border-b border-border bg-muted/30">
+            <select
+              value={selectedModel}
+              onChange={(e) => setSelectedModel(e.target.value as any)}
+              className="w-full text-xs bg-background border border-border rounded px-2 py-1"
+            >
+              <option value="gemini-2.0-flash-exp">Gemini 2.0 Flash (Faster)</option>
+              <option value="gemini-2.5-flash-exp">Gemini 2.5 Flash (Experimental)</option>
+            </select>
+          </div>
+
+          {/* Messages */}
+          <ScrollArea className="flex-1 p-4">
+            <div className="space-y-4" ref={scrollRef}>
+              {messages.map((message, index) => (
+                <div
+                  key={index}
+                  className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-[80%] rounded-lg p-3 ${
+                      message.role === 'user'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted'
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    <p className="text-xs opacity-70 mt-1">
+                      {message.timestamp.toLocaleTimeString([], { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                      })}
+                    </p>
+                  </div>
+                </div>
+              ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-muted rounded-lg p-3">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  </div>
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+
+          {/* Input */}
+          <div className="p-4 border-t border-border">
+            <div className="flex gap-2">
+              <Input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Ask about your tasks..."
+                disabled={isLoading}
+                className="flex-1"
+              />
+              <Button
+                onClick={handleSend}
+                disabled={!input.trim() || isLoading}
+                size="icon"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

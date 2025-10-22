@@ -1,0 +1,498 @@
+import { useState, useEffect } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { 
+  Eye, Edit, Share2, X, Save, Calendar as CalendarIcon, 
+  User, Clock, Tag, FileText, Briefcase, Star, StarOff, Copy, Check
+} from "lucide-react";
+import { format } from "date-fns";
+import { supabase } from "@/lib/supabase";
+import { toast } from "sonner";
+import { ShareTaskDialog } from "./ShareTaskDialog";
+
+interface Task {
+  id: number;
+  task: string;
+  description: string;
+  status: "Completed" | "In-progress" | "In Review" | "Not Started";
+  category: string;
+  assigned_to: string | null;
+  estimated_duration: string;
+  comments: string | null;
+  starred: boolean;
+  created_date: string;
+  due_date: string | null;
+  client_id: number;
+}
+
+interface Client {
+  id: number;
+  name: string;
+}
+
+interface TaskDetailModalProps {
+  task: Task | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onUpdate?: () => void;
+}
+
+export const TaskDetailModal = ({ task, open, onOpenChange, onUpdate }: TaskDetailModalProps) => {
+  const [editMode, setEditMode] = useState(false);
+  const [shareDialogOpen, setShareDialogOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [clientName, setClientName] = useState<string>("");
+  const [clients, setClients] = useState<Client[]>([]);
+  const [assignees, setAssignees] = useState<string[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  
+  // Edit form state
+  const [editedTask, setEditedTask] = useState<Partial<Task>>({});
+
+  useEffect(() => {
+    if (task) {
+      loadTaskDetails();
+      loadDropdownOptions();
+      setEditedTask(task);
+    }
+  }, [task]);
+
+  const loadTaskDetails = async () => {
+    if (!task) return;
+    
+    // Load client name
+    if (task.client_id) {
+      const { data } = await supabase
+        .from('clients')
+        .select('name')
+        .eq('id', task.client_id)
+        .single();
+      
+      if (data) {
+        setClientName(data.name);
+      }
+    }
+  };
+
+  const loadDropdownOptions = async () => {
+    // Load clients
+    const { data: clientsData } = await supabase
+      .from('clients')
+      .select('*')
+      .order('name');
+    if (clientsData) setClients(clientsData);
+
+    // Load assignees
+    const { data: assigneesData } = await supabase
+      .from('assignees')
+      .select('name')
+      .order('name');
+    if (assigneesData) setAssignees(assigneesData.map(a => a.name));
+
+    // Load categories
+    const { data: categoriesData } = await supabase
+      .from('categories')
+      .select('name')
+      .order('name');
+    if (categoriesData) setCategories(categoriesData.map(c => c.name));
+  };
+
+  const handleSave = async () => {
+    if (!task) return;
+
+    try {
+      setLoading(true);
+
+      const { error } = await supabase
+        .from('tasks')
+        .update({
+          task: editedTask.task,
+          description: editedTask.description,
+          status: editedTask.status,
+          category: editedTask.category,
+          assigned_to: editedTask.assigned_to,
+          estimated_duration: editedTask.estimated_duration,
+          comments: editedTask.comments,
+          due_date: editedTask.due_date,
+          client_id: editedTask.client_id,
+          starred: editedTask.starred
+        })
+        .eq('id', task.id);
+
+      if (error) throw error;
+
+      toast.success("Task updated successfully!");
+      setEditMode(false);
+      onUpdate?.();
+    } catch (error) {
+      console.error("Error updating task:", error);
+      toast.error("Failed to update task");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const toggleStar = async () => {
+    if (!task) return;
+
+    try {
+      const newStarred = !editedTask.starred;
+      const { error } = await supabase
+        .from('tasks')
+        .update({ starred: newStarred })
+        .eq('id', task.id);
+
+      if (error) throw error;
+
+      setEditedTask({ ...editedTask, starred: newStarred });
+      toast.success(newStarred ? "Task starred!" : "Star removed");
+      onUpdate?.();
+    } catch (error) {
+      console.error("Error updating star:", error);
+      toast.error("Failed to update star");
+    }
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Completed': return 'bg-green-500';
+      case 'In-progress': return 'bg-blue-500';
+      case 'In Review': return 'bg-yellow-500';
+      default: return 'bg-gray-500';
+    }
+  };
+
+  const getStatusEmoji = (status: string) => {
+    switch (status) {
+      case 'Completed': return '✅';
+      case 'In-progress': return '🔄';
+      case 'In Review': return '👀';
+      default: return '⏸️';
+    }
+  };
+
+  if (!task) return null;
+
+  return (
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-[95vw] sm:max-w-3xl lg:max-w-4xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
+          <DialogHeader>
+            <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-3 sm:gap-0">
+              <div className="flex-1 w-full">
+                <DialogTitle className="text-xl sm:text-2xl flex items-center gap-2 flex-wrap">
+                  {editMode ? (
+                    <Input
+                      value={editedTask.task}
+                      onChange={(e) => setEditedTask({ ...editedTask, task: e.target.value })}
+                      className="text-lg sm:text-2xl font-bold w-full"
+                      placeholder="Task title"
+                    />
+                  ) : (
+                    <>
+                      <span className="text-base sm:text-2xl">Task #{task.id}</span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={toggleStar}
+                        className="h-8 w-8 p-0"
+                      >
+                        {editedTask.starred ? (
+                          <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-yellow-400 text-yellow-400" />
+                        ) : (
+                          <StarOff className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                        )}
+                      </Button>
+                    </>
+                  )}
+                </DialogTitle>
+                {!editMode && (
+                  <DialogDescription className="text-sm sm:text-lg mt-1 break-words">
+                    {task.task}
+                  </DialogDescription>
+                )}
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="flex gap-2 w-full sm:w-auto flex-wrap sm:flex-nowrap">
+                {!editMode ? (
+                  <>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setEditMode(true)}
+                      className="flex-1 sm:flex-none text-xs sm:text-sm"
+                    >
+                      <Edit className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      Edit
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShareDialogOpen(true)}
+                      className="flex-1 sm:flex-none text-xs sm:text-sm"
+                    >
+                      <Share2 className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      Share
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setEditMode(false);
+                        setEditedTask(task);
+                      }}
+                      className="flex-1 sm:flex-none text-xs sm:text-sm"
+                    >
+                      <X className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      Cancel
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={handleSave}
+                      disabled={loading}
+                      className="flex-1 sm:flex-none text-xs sm:text-sm"
+                    >
+                      <Save className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      {loading ? "Saving..." : "Save"}
+                    </Button>
+                  </>
+                )}
+              </div>
+            </div>
+          </DialogHeader>
+
+          <Separator className="my-4" />
+
+          {/* Status and Priority Section */}
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <div>
+              <Label className="text-xs sm:text-sm text-muted-foreground mb-2 block">Status</Label>
+              {editMode ? (
+                <Select
+                  value={editedTask.status}
+                  onValueChange={(value: any) => setEditedTask({ ...editedTask, status: value })}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Not Started">⏸️ Not Started</SelectItem>
+                    <SelectItem value="In-progress">🔄 In Progress</SelectItem>
+                    <SelectItem value="In Review">👀 In Review</SelectItem>
+                    <SelectItem value="Completed">✅ Completed</SelectItem>
+                  </SelectContent>
+                </Select>
+              ) : (
+                <Badge className={`${getStatusColor(task.status)} text-white`}>
+                  {getStatusEmoji(task.status)} {task.status}
+                </Badge>
+              )}
+            </div>
+
+            <div>
+              <Label className="text-sm text-muted-foreground mb-2 block">Category</Label>
+              {editMode ? (
+                <Select
+                  value={editedTask.category}
+                  onValueChange={(value) => setEditedTask({ ...editedTask, category: value })}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                <Badge variant="outline">
+                  <Tag className="w-3 h-3 mr-1" />
+                  {task.category}
+                </Badge>
+              )}
+            </div>
+
+            <div>
+              <Label className="text-xs sm:text-sm text-muted-foreground mb-2 block">Duration</Label>
+              {editMode ? (
+                <Input
+                  value={editedTask.estimated_duration}
+                  onChange={(e) => setEditedTask({ ...editedTask, estimated_duration: e.target.value })}
+                  placeholder="e.g., 2d, 5h"
+                  className="text-sm"
+                />
+              ) : (
+                <div className="flex items-center gap-1 text-xs sm:text-sm">
+                  <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+                  {task.estimated_duration}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <Label className="text-xs sm:text-sm text-muted-foreground mb-2 block">Created</Label>
+              <div className="flex items-center gap-1 text-xs sm:text-sm">
+                <CalendarIcon className="w-3 h-3 sm:w-4 sm:h-4" />
+                {task.created_date ? format(new Date(task.created_date), 'MMM dd, yyyy') : 'N/A'}
+              </div>
+            </div>
+          </div>
+
+          {/* Assignment Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-6">
+            <div>
+              <Label className="text-xs sm:text-sm font-medium mb-2 flex items-center gap-2">
+                <User className="w-3 h-3 sm:w-4 sm:h-4" />
+                Assigned To
+              </Label>
+              {editMode ? (
+                <Select
+                  value={editedTask.assigned_to || ''}
+                  onValueChange={(value) => setEditedTask({ ...editedTask, assigned_to: value })}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue placeholder="Select assignee" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {assignees.map((assignee) => (
+                      <SelectItem key={assignee} value={assignee} className="text-sm">{assignee}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                <p className="text-xs sm:text-sm bg-muted p-2 rounded break-words">
+                  {task.assigned_to || 'Unassigned'}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <Label className="text-xs sm:text-sm font-medium mb-2 flex items-center gap-2">
+                <Briefcase className="w-3 h-3 sm:w-4 sm:h-4" />
+                Client
+              </Label>
+              {editMode ? (
+                <Select
+                  value={editedTask.client_id?.toString()}
+                  onValueChange={(value) => setEditedTask({ ...editedTask, client_id: parseInt(value) })}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue placeholder="Select client" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {clients.map((client) => (
+                      <SelectItem key={client.id} value={client.id.toString()} className="text-sm">
+                        {client.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                <p className="text-xs sm:text-sm bg-muted p-2 rounded break-words">{clientName || 'No client'}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Due Date */}
+          <div className="mb-6">
+            <Label className="text-xs sm:text-sm font-medium mb-2 flex items-center gap-2">
+              <CalendarIcon className="w-3 h-3 sm:w-4 sm:h-4" />
+              Due Date
+            </Label>
+            {editMode ? (
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className="w-full justify-start text-left text-sm">
+                    <CalendarIcon className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+                    {editedTask.due_date ? format(new Date(editedTask.due_date), 'PPP') : 'Pick a date'}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={editedTask.due_date ? new Date(editedTask.due_date) : undefined}
+                    onSelect={(date) => setEditedTask({ 
+                      ...editedTask, 
+                      due_date: date ? format(date, 'yyyy-MM-dd') : null 
+                    })}
+                  />
+                </PopoverContent>
+              </Popover>
+            ) : (
+              <p className="text-sm bg-muted p-2 rounded">
+                {task.due_date ? format(new Date(task.due_date), 'MMMM dd, yyyy') : 'No due date set'}
+              </p>
+            )}
+          </div>
+
+          {/* Description */}
+          <div className="mb-6">
+            <Label className="text-sm font-medium mb-2 flex items-center gap-2">
+              <FileText className="w-4 h-4" />
+              Description
+            </Label>
+            {editMode ? (
+              <Textarea
+                value={editedTask.description}
+                onChange={(e) => setEditedTask({ ...editedTask, description: e.target.value })}
+                rows={5}
+                placeholder="Task description..."
+              />
+            ) : (
+              <div className="text-sm bg-muted p-4 rounded-lg whitespace-pre-wrap">
+                {task.description || 'No description provided'}
+              </div>
+            )}
+          </div>
+
+          {/* Comments */}
+          <div className="mb-6">
+            <Label className="text-sm font-medium mb-2">Comments / Notes</Label>
+            {editMode ? (
+              <Textarea
+                value={editedTask.comments || ''}
+                onChange={(e) => setEditedTask({ ...editedTask, comments: e.target.value })}
+                rows={3}
+                placeholder="Add comments or notes..."
+              />
+            ) : (
+              <div className="text-sm bg-muted p-4 rounded-lg whitespace-pre-wrap">
+                {task.comments || 'No comments'}
+              </div>
+            )}
+          </div>
+
+          {/* Metadata */}
+          <Separator className="my-4" />
+          <div className="text-xs text-muted-foreground">
+            <p>Task ID: #{task.id}</p>
+            <p>Created: {task.created_date ? format(new Date(task.created_date), 'MMMM dd, yyyy') : 'N/A'}</p>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Share Dialog */}
+      {task && (
+        <ShareTaskDialog
+          taskId={task.id}
+          taskTitle={task.task}
+          open={shareDialogOpen}
+          onOpenChange={setShareDialogOpen}
+        />
+      )}
+    </>
+  );
+};
