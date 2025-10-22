@@ -54,10 +54,13 @@ export const ManageLookerStudio = ({ clientId, clientName, currentUrl, onUpdate 
     setIsLoading(true);
 
     try {
+      // Convert clientId to number for database query
+      const numericClientId = parseInt(clientId, 10);
+      
       const { error } = await supabase
         .from("clients")
         .update({ looker_studio_url: lookerUrl })
-        .eq("id", clientId);
+        .eq("id", numericClientId);
 
       if (error) throw error;
 
@@ -83,10 +86,13 @@ export const ManageLookerStudio = ({ clientId, clientName, currentUrl, onUpdate 
     setIsLoading(true);
 
     try {
+      // Convert clientId to number for database query
+      const numericClientId = parseInt(clientId, 10);
+      
       const { error } = await supabase
         .from("clients")
         .update({ looker_studio_url: null })
-        .eq("id", clientId);
+        .eq("id", numericClientId);
 
       if (error) throw error;
 

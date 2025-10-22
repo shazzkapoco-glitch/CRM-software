@@ -209,6 +209,14 @@ const Reports = () => {
 
       {/* Main Content */}
   <main className="container mx-auto px-3 xs:px-4 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        {/* Debug Info - Remove after testing */}
+        {currentClient && (
+          <div className="text-xs text-muted-foreground bg-muted p-2 rounded">
+            Debug: Client ID: {currentClient.id}, Name: {currentClient.name}, 
+            Looker URL: {currentClient.looker_studio_url || 'Not set'}
+          </div>
+        )}
+
         {/* Looker Studio Embedded Report */}
         {currentClient?.looker_studio_url && (
           <Card className="shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-primary/20">
