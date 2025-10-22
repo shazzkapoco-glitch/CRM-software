@@ -96,6 +96,7 @@ const IndexContent = ({ user, profile, hasPermission, hasSpecificPermission, han
     toggleTaskStar,
     duplicateTask,
     duplicateTaskWithEdit,
+    reloadData,
     allTasks, // Get ALL tasks from all clients for ChatBox
   } = useClientTasks();
 
@@ -808,7 +809,7 @@ const IndexContent = ({ user, profile, hasPermission, hasSpecificPermission, han
                           onAddClient={handleAddClient}
                           onDeleteClient={deleteClient}
                           currentClientId={selectedClientId}
-                          onRefresh={loadAllData}
+                          onRefresh={reloadData}
                         />
                       </div>
                     )}
