@@ -57,12 +57,23 @@ export const ManageLookerStudio = ({ clientId, clientName, currentUrl, onUpdate 
       // Convert clientId to number for database query
       const numericClientId = parseInt(clientId, 10);
       
-      const { error } = await supabase
+      console.log("Saving Looker Studio URL:", {
+        clientId: numericClientId,
+        url: lookerUrl
+      });
+      
+      const { data, error } = await supabase
         .from("clients")
         .update({ looker_studio_url: lookerUrl })
-        .eq("id", numericClientId);
+        .eq("id", numericClientId)
+        .select();
 
-      if (error) throw error;
+      console.log("Update result:", { data, error });
+
+      if (error) {
+        console.error("Database error:", error);
+        throw error;
+      }
 
       toast({
         title: "Success",
@@ -74,7 +85,7 @@ export const ManageLookerStudio = ({ clientId, clientName, currentUrl, onUpdate 
       console.error("Error saving Looker Studio URL:", error);
       toast({
         title: "Error",
-        description: "Failed to save Looker Studio URL",
+        description: `Failed to save: ${error instanceof Error ? error.message : 'Unknown error'}`,
         variant: "destructive",
       });
     } finally {

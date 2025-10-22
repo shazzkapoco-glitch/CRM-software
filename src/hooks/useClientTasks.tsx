@@ -136,6 +136,7 @@ export const useClientTasks = () => {
         return {
           id: client.id.toString(),
           name: client.name,
+          looker_studio_url: client.looker_studio_url || null,
           tasks: clientTasks.map(task => ({
             id: task.id,
             task: task.task,
